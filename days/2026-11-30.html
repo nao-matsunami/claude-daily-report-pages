@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>デイリーブリーフ 2026-11-30 | Claude デイリーアーカイブ</title>
+<style>
+:root{--bg:#12100e;--panel:#1b1815;--panel2:#232019;--ink:#efe9df;--muted:#a99e8c;
+--line:#332e26;--accent:#d9915b;--accent2:#c96442;--ok:#6fae8a;--warn:#d8b062;--no:#c07a72;}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;
+background:var(--bg);color:var(--ink);line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.lab{display:inline-block;font-size:11px;padding:1px 7px;border-radius:99px;margin-right:5px;
+vertical-align:middle;font-variant-numeric:tabular-nums}
+.lab-ok{background:#22352b;color:var(--ok)} .lab-warn{background:#352d1a;color:var(--warn)}
+.lab-no{background:#351f1c;color:var(--no)}
+article h1{font-size:26px;margin:.2em 0 .6em;line-height:1.3}
+article h2{font-size:19px;margin:1.6em 0 .5em;padding-bottom:.25em;border-bottom:1px solid var(--line)}
+article h3{font-size:15px;margin:1.3em 0 .4em;color:var(--accent)}
+article p{margin:.6em 0}
+article ul{padding-left:1.3em}
+article code{background:var(--panel2);padding:1px 5px;border-radius:4px;font-size:.9em}
+article{overflow-wrap:anywhere}
+article pre{background:#0d0b09;border:1px solid var(--line);padding:14px;border-radius:8px;overflow:auto}
+article pre code{background:none;padding:0}
+article table{border-collapse:collapse;margin:1em 0;font-size:13px;display:block;overflow-x:auto}
+article th,article td{border:1px solid var(--line);padding:6px 10px;text-align:left}
+article th{background:var(--panel2)}
+article blockquote{border-left:3px solid var(--accent);margin:.8em 0;padding:.2em 1em;color:var(--muted)}
+.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;
+background:var(--panel2);color:var(--muted);border:1px solid var(--line)}
+.badge.pub{color:var(--ok);border-color:#2f4a3c}
+.badge.prv{color:var(--warn);border-color:#4a3f27}
+
+.page{max-width:860px;margin:0 auto;padding:24px 18px 60px}
+.dhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:10px}
+.dhead .d{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.dhead .back{margin-left:auto;font-size:12px}
+.footer{color:var(--muted);font-size:12px;margin-top:48px;border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:560px){.page{padding:16px 13px 48px}}
+</style></head><body>
+<div class="page">
+<div class="dhead">
+  <div class="d">2026-11-30</div>
+  <div><span class="lab lab-ok">確認済 25</span><span class="lab lab-warn">要検証 5</span></div>
+  <div class="back"><a href="../index.html#2026-11">← 一覧へ戻る</a></div>
+</div>
+<article>
+<!--CONTENT:BEGIN--><h1>デイリーブリーフ 2026-11-30</h1>
+<blockquote>2AI(codex/claude)突き合わせ + Claude審判。確度ラベルを必ず確認すること。</blockquote>
+<blockquote>一時停止中の系統: agy(意図的に無効。障害ではない)</blockquote>
+<h1>Claude/Anthropic 直近の動き（2026-11-23〜11-30）審判まとめ</h1>
+<p>前提として、収集元は codex と Claude の2系統だけです。「両方が一致」は2票の一致にすぎないため、主要項目は WebFetch で一次情報（changelog、claude.com、support.claude.com、anthropic.com、docs）と照合しました。片方だけの主張は、一次情報で裏が取れたものだけを [確認済] にしています。</p>
+<hr>
+<h2>A. Claude Code（changelog 原文で照合）</h2>
+<h3>A-1. v2.1.332：MCP サーバー由来の skills（β）</h3>
+<p><strong>[確認済]</strong> 両AIが一致し、changelog 原文とも合っています（11/25）。<code>/</code> メニューには <code>server:skill</code> と表示されます。skills ドキュメントによると、MCP スキルでは <code>allowed-tools</code>、<code>hooks</code>、<code>model</code>、<code>context</code> などの frontmatter が無視され、インラインシェルも実行されません。許可の制御はスキル名ではなくサーバー単位のルールで行います。インラインシェルを実行しない点は既存の知見と一致します。<br>出典：https://code.claude.com/docs/en/changelog / https://code.claude.com/docs/en/skills</p>
+<h3>A-2. v2.1.332：<code>PreSkillShellCommand</code> フック追加</h3>
+<p><strong>[確認済]</strong> 両AIが一致し、changelog と hooks ドキュメントの両方にあります。スキルやコマンドの読み込み時に走るインラインシェルを、exit 2 で拒否できます。このイベントはツール呼び出しループの外にある独立したイベントです。重要な注意点として、<strong>2.1.331 以前ではこのイベント名を含む settings があると起動時にダイアログが開きます</strong>。<br>出典：https://code.claude.com/docs/en/hooks#preskillshellcommand</p>
+<h3>A-3. v2.1.332：Desktop Code タブで 200K 未満の <code>CLAUDE_CODE_AUTO_COMPACT_WINDOW</code> を無視</h3>
+<p><strong>[確認済]</strong>（codex 単独の主張ですが、原文で確認しました）適用条件は「Anthropic API 上で、ゲートウェイアドレスと並べて自前の settings に書いた場合」です。代わりに <code>/autocompact</code> を使うよう案内されています。</p>
+<h3>A-4. v2.1.332：セッションの一部を保存できなかった場合に <code>/compact</code> を案内する警告</h3>
+<p><strong>[確認済]</strong>（codex 単独、原文で確認）VS Code と Desktop の Code タブで警告が出ます。</p>
+<h3>A-5. compaction 関連の修正（版数に食い違いあり）</h3>
+<p><strong>[確認済]</strong>（ただし Claude 出力の版数帰属は誤り）</p>
+<ul><li>出力上限で要約が切れ続ける問題の修正：<strong>2.1.332</strong> です（Claude は 2.1.331 としていました）。原文は「3回切れた後、最後の試行で短い要約を求める」です。</li><li>自動 compaction が繰り返し失敗して「Prompt is too long」で止まる問題の修正：<strong>2.1.332</strong>（同じく Claude は 2.1.331 としていました）。</li><li><code>/compact</code> の要約で特定の XML タグを引用すると内容が欠ける問題の修正：2.1.331 です（Claude の記述どおり）。</li></ul>
+<h3>A-6. v2.1.332：その他の改善</h3>
+<p><strong>[確認済]</strong>（原文で確認）</p>
+<ul><li>worktree 移動後に CLAUDE.md と rules が二重送信される問題を修正。原文には「in most cases」とあります。</li><li>hook の巨大ログによるフリーズを修正。約5万文字を超える部分は切り詰められます。</li><li>MCP ツールが多い環境での起動時メモリと、<code>/usage</code> のピークメモリを改善。</li><li><code>/permissions</code> が、次回起動時に無視されるルールを受け付けなくなりました。</li><li><code>/stats</code> 使用時のキー入力遅延を修正。</li></ul>
+<h3>A-7. v2.1.332：破壊的変更とモデル関連の変更</h3>
+<p><strong>[確認済]</strong>（ただし Claude 出力の要約に不正確な点があります）</p>
+<ul><li><code>computer-use</code> が予約スキル名になりました。原文どおりです。</li><li>OTel <code>service.name</code>：変更されるのは <strong>Desktop の Code タブのセッションだけ</strong>で、新しい値は <code>claude-code-desktop</code> です。<code>OTEL_SERVICE_NAME</code> で元に戻せます。</li><li><code>OTEL_LOG_ASSISTANT_RESPONSES=1</code>：Claude は「応答本文を残すのに必要」と要約していましたが、原文の内容は別です。SendUserMessage と Cowork のメッセージツールの <code>tool_input</code> について、この設定が無いと長さだけが記録される、という変更です。</li><li><code>--model default</code>：現在のモデルが使えないとき、エラーで止まらず古いモデルへ移るようになりました。auto mode では、auto mode が受け付けるモデルに限られます。</li><li><code>sonnet</code> エイリアス：Agent Platform と Foundry では Sonnet 5.5、Foundry の <code>opus</code> は Opus 5.5 になりました。原文には「<strong>Bedrock の <code>sonnet</code> は Sonnet 4.5 のまま</strong>」とも明記されています。</li></ul>
+<h3>A-8. 「停止したバックグラウンドのサブエージェントが再び動き出す問題の修正」（Claude は v2.1.332 に帰属）</h3>
+<p><strong>[要検証]</strong> 2.1.331 と 2.1.332 の該当箇所には見当たりませんでした。近い内容の修正は 2.1.329 にあります（「resume 中に停止されたバックグラウンドエージェントが動き続ける」）。この記述は版数の帰属違いの可能性が高いですが、確定はしていません。</p>
+<h3>A-9. v2.1.331：<code>optionalDependencies</code>、Code Mode の他クラウド対応、<code>claude doctor</code> の API 疎通チェック、起動高速化、<code>PermissionDenied</code> の <code>retry</code> の意味変更</h3>
+<p><strong>[確認済]</strong>（Claude 単独の主張ですが、すべて原文で確認しました）</p>
+<h3>A-10. <code>extraKnownMarketplaces</code> の自動更新を既定に（11/30 以降）</h3>
+<p><strong>[確認済]</strong> 2.1.331 の原文は「11/30 以降の将来のリリースで」という予告です。今日の時点で反映済みとまでは書かれていません。</p>
+<h3>A-11. Opus 4.8 の fast mode 削除（11/30）</h3>
+<p><strong>[確認済]</strong> 既存の知見と一致します。ただし 2.1.329〜332 の changelog には該当する記述が見つかりませんでした。Claude 出力が v2.1.332 の見出しの下に置いていたのは帰属として不適切です。</p>
+<h3>A-12. 直前の版（2.1.329 / 2.1.330）</h3>
+<p><strong>[確認済]</strong>（原文で確認）</p>
+<ul><li>2.1.329：Code Mode で PreToolUse hook がエラーになっても、ツール呼び出しが拒否されなくなりました。拒否が必要な hook には <code>onFailure: "block"</code> を指定します。</li><li>2.1.329：<code>/tasks</code> に予約タスクや <code>/loop</code> の起床も表示されるようになりました。</li><li>2.1.329：引数なしの <code>/code-review</code> がブランチ全体をレビューするようになりました。</li><li>2.1.330：<code>model</code> 指定スキルの挙動が変わりました（サブエージェント、fork、compaction はセッションのモデルのまま）。</li><li>2.1.330：Prompt hook の <code>model</code> にエイリアスを書けるようになりました。</li><li>2.1.330：<code>/loop</code> の上限が 30 日に延びました。</li></ul>
+<p>補足が2点あります。</p>
+<ul><li>サブエージェント進捗要約の軽量化について、2.1.330 の対象は「Claude apps gateway にサインインした端末セッション」だけです。Anthropic API 向けは 2.1.328 で先に入っています。</li><li><code>/code-review</code> の変更は、既存の知見とは別の変更です。</li></ul>
+<h2>B. 公式発表（claude.com / support / anthropic.com）</h2>
+<h3>B-1. Skills over MCP（公開β）、Tasks / Elicitation（GA）</h3>
+<p><strong>[確認済]</strong> 両AIが一致し、公式記事（11/24）とも合っています。</p>
+<ul><li>Skills over MCP は Pro / Max / Ultra で既定オンです。Team は Admin が有効化する必要があり、Enterprise は coming soon です。</li><li>File Uploads は「rolling out soon」です。</li><li>Elicitation は、公式記事では「フォームやリンクでユーザーに入力を求めて再開する仕組み」と説明されています。Claude 出力の「支払いや削除の前に承認を求める仕組み」という説明は、記事では確認できませんでした。</li></ul>
+<p>出典：https://claude.com/resources/articles/skills-over-mcp-tasks-and-more</p>
+<h3>B-2. Dataconomy の主張「サーバー由来スキルの権限・hooks を無視し、auto mode では分類器が読み込み可否を決める」</h3>
+<p><strong>[要検証]</strong>（部分的に確認）</p>
+<ul><li>権限・hooks を無視する点は、skills ドキュメントで確認できました（A-1）。</li><li>auto mode で分類器が判断し、ユーザーに確認しないという点は、公式記事にも、取得できた範囲の docs にも記述が見つかりませんでした。MCP docs の「Approvals for MCP skills」節は取得範囲の外で、まだ読めていません。この点は誤りと判定したのではなく、一次情報で確認できていない状態です。</li></ul>
+<h3>B-3. Reflect（月次リキャップ）の正式提供、Artifact のアプリ化（β）、接続アプリとのファイル送受信（β）</h3>
+<p><strong>[確認済]</strong> 両AIが一致し、リリースノート（11/24）とも合っています。リキャップには Claude Code のセッションとクラウドの Cowork タスクを含められます。<br>出典：https://support.claude.com/en/articles/12138966-release-notes</p>
+<h3>B-4. Team / Enterprise 向け computer use（β）、モバイルの新デザイン（iOS 26 以降）</h3>
+<p><strong>[確認済]</strong>（Claude 単独、リリースノート 11/20 で確認）</p>
+<h3>B-5. Claude Ship（11/23）</h3>
+<p><strong>[確認済]</strong> 公式記事と一致します。Code Review は GA、PR Steward と Claude Approvals は β です。Team / Enterprise 向けで、GitHub のリポジトリのみ対象、ZDR / HIPAA / CMEK の組織は除外されます。codex が「期間外」として除外した判断も妥当です。<br>出典：https://claude.com/resources/articles/introducing-claude-ship</p>
+<h3>B-6. 企業向けコーディングエージェント保護ガイド（11/23）</h3>
+<p><strong>[確認済]</strong> Claude 出力の要点はすべて記事にありました。</p>
+<ul><li>hook の失敗時は既定で素通りするため、<code>onFailure: "block"</code> が必要</li><li>ConfigChange hook</li><li>サブエージェントは親の権限ルールとモードを継承する</li><li>評価順は deny → ask → allow</li><li><code>managedSourcesBehavior: "merge"</code></li><li><code>/status</code> での確認</li></ul>
+<p>出典：https://claude.com/resources/articles/enterprise-guide-to-securing-coding-agents</p>
+<h3>B-7. Enterprise Frontier Safeguards（ZDR 下で利用可、公開β、11/23）</h3>
+<p><strong>[確認済]</strong> 出典：https://claude.com/resources/articles/zero-data-retention-with-enterprise-frontier-safeguards</p>
+<h3>B-8. Messages API の Rust 移行事例（11/25）</h3>
+<p><strong>[確認済]</strong>（codex 単独、原文で確認）</p>
+<ul><li>リクエスト当たり CPU 約70%減、TTFT 中央値約20%減、メモリ80%超減。</li><li>調整役のエージェントが差分ログの種類ごとに担当エージェントを割り当てる構成でした。</li><li>約60件のレビューコメントから CLAUDE.md のルール案を作り、エンジニアが編集・承認しています。</li><li>codex の「Claude Code が20%速くなったという意味ではない」という注記は妥当です。</li></ul>
+<p>出典：https://www.anthropic.com/research/migrating-api-to-rust</p>
+<h3>B-9. Fable 5.2 / Mythos 5.2（11/9）、IPO の価格決定（11/18）、IPO 完了（11/20）</h3>
+<p><strong>[確認済]</strong>（期間外の参考情報、Anthropic News で確認）IPO の公開価格は1株83ドルでした。Emergent のベンチマーク記事は確認していません。</p>
+<h2>C. Cowork / Desktop / Claude Design</h2>
+<h3>C-1. Claude Desktop v7.37095.0（11/24、Claude Code 2.1.331 を同梱）</h3>
+<p><strong>[確認済]</strong>（Claude 単独、Cowork changelog で確認）</p>
+<ul><li>macOS でプラグイン hooks の実行方法が変わり、新たにブロックするものが出ます。公式は「まず1台の Mac で試す」よう勧めています。</li><li>ローカル MCP のタイムアウトが 60 秒から最大 3 分になりました。</li><li>終了や再起動で未保存の作業が消える問題を修正しました。</li><li>3P 向けに Design / Slides（β、既定オフ）が追加されました。</li><li><code>CLAUDE_CODE_DISABLE_SHIP</code> が追加されました。これは <code>/ship</code> だけでなく <code>/steward</code> も止めます。</li></ul>
+<p>同じ版の別項目（ハードリンク禁止）は既存の知見にあり、今回の内容と矛盾はありません。<br>出典：https://claude.com/docs/cowork/changelog</p>
+<h3>C-2. 単体版 Claude Design の終了（2026-12-14）と移行の注意点</h3>
+<p><strong>[確認済]</strong>ヘルプ記事で次の点を確認しました。</p>
+<ul><li>デザインシステムは一括で移行できます。</li><li>プロジェクトは1件ずつ移行し、Artifact になります。</li><li>チャットとコメントは移行されず、終了後しばらくして削除されます。</li><li>ZDR / HIPAA 構成では、Artifacts を有効にすれば移行できます。ただし ZDR や BAA の保護対象外になります。</li><li>Enterprise では Design systems の設定が既定でオフです。</li></ul>
+<p>出典：https://support.claude.com/en/articles/17440474-move-from-standalone-claude-design-to-claude</p>
+<h3>C-3. 「移行後に <code>/design-sync</code> が途中で止まる」（mean.ceo を出典として引用）</h3>
+<h3>C-4. この期間に Design / Cowork の独立した大型機能発表は無い（codex の見解）</h3>
+<p><strong>[要検証]</strong> 今回取得できた範囲では、大型の発表は見当たりませんでした。ただし網羅的に確認したわけではありません。Cowork については、C-1 の Desktop 更新と B-3 の Reflect 連携が確認できています。</p>
+<h2>D. 二次情報とコミュニティ</h2>
+<h3>D-1. note / claude-code-lab：PreSkillShellCommand を 22 条件・47 回で検証</h3>
+<p><strong>[確認済]</strong>（codex 単独。記事の内容が主張と一致することを確認）</p>
+<ul><li>PreToolUse では、スキル読み込み時のコマンドを止められませんでした（5回中5回実行）。</li><li>PreSkillShellCommand では止められ、bypassPermissions でも7回中0回の実行でした。</li><li>フック側の失敗（exit 1 やタイムアウト）では既定でコマンドが通り、<code>onFailure: "block"</code> で止まりました。</li></ul>
+<p>これは個人環境での実験なので、他の環境で再現するかは確認していません。ただし公式 docs の記述（ツールループの外にある独立イベント、失敗時の既定挙動）とは整合しています。</p>
+<h3>D-2. Zenn：CLAUDE.md を 26,297 → 5,727 バイト、SKILL.md を 127,656 → 7,992 バイトに縮小（11/28）</h3>
+<p><strong>[確認済]</strong>（codex は本文を取得できていませんでしたが、今回取得して確認）数値はファイルサイズだけです。トークン削減量と出力品質は、著者自身が「未測定」としています。</p>
+<h3>D-3. Qiita：hooks の終了コード、JSON 出力、タイムアウトの整理（11/27）</h3>
+<p><strong>[確認済]</strong>（記事の内容を確認）記事には「Stop hook が8回連続で継続させると、次のブロックは上書きされてターンが終わる」とも書かれています。ただし公式 docs の該当箇所は、取得範囲の外で読めていません。</p>
+<h3>D-4. HN の Rust 移行スレッド、r/ClaudeAI の遅延・品質報告、status.claude.com の 11/24・25・27 のエラー増加</h3>
+<p><strong>[要検証]</strong> いずれも今回は取得していないため、一次確認できていません。</p>
+<h3>D-5. CLAUDE.md 設計の指針（Steering 記事 6/18、日本語ヘルプのキャッシュ注意、CAPH TECH の Zenn 記事）</h3>
+<p><strong>[要検証]</strong> どれも今回は取得しておらず、確認できていません。いずれも期間外で、基本的な指針として挙げられているものです。</p>
+<hr>
+<h2>今日の注目</h2>
+<p><strong>1. <code>PreSkillShellCommand</code> と <code>onFailure: "block"</code>（2.1.332）</strong><br>スキル読み込み時のインラインシェルは PreToolUse の対象外です。これは公式 docs と D-1 の実験の両方から読み取れるので、今の deny 床ではこの経路を塞げていない可能性があります。ただし注意があり、2.1.331 以前の環境でこのイベント名を settings に書くと、起動時にダイアログが開きます。<strong>headless の cron（<code>claude -p</code>）が止まる恐れ</strong>があるので、全実行環境のバージョンを揃えてから設定を配布する必要があります。</p>
+<p><strong>2. Code Mode の PreToolUse エラー時の挙動変更（2.1.329）と、Desktop v7.37095.0 の hooks 実行方法の変更</strong></p>
+<p><strong>3. MCP skills（2.1.332）の制御はサーバー単位</strong></p>
+<p>後片付け済み：使ったのは WebFetch だけで、ブラウザ・アプリ・プロセスは起動していません。</p><!--CONTENT:END-->
+</article>
+<div class="footer">claude-config archive · 公開ログ</div>
+</div></body></html>

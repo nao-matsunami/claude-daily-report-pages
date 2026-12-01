@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>デイリーブリーフ 2026-12-02 | Claude デイリーアーカイブ</title>
+<style>
+:root{--bg:#12100e;--panel:#1b1815;--panel2:#232019;--ink:#efe9df;--muted:#a99e8c;
+--line:#332e26;--accent:#d9915b;--accent2:#c96442;--ok:#6fae8a;--warn:#d8b062;--no:#c07a72;}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;
+background:var(--bg);color:var(--ink);line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.lab{display:inline-block;font-size:11px;padding:1px 7px;border-radius:99px;margin-right:5px;
+vertical-align:middle;font-variant-numeric:tabular-nums}
+.lab-ok{background:#22352b;color:var(--ok)} .lab-warn{background:#352d1a;color:var(--warn)}
+.lab-no{background:#351f1c;color:var(--no)}
+article h1{font-size:26px;margin:.2em 0 .6em;line-height:1.3}
+article h2{font-size:19px;margin:1.6em 0 .5em;padding-bottom:.25em;border-bottom:1px solid var(--line)}
+article h3{font-size:15px;margin:1.3em 0 .4em;color:var(--accent)}
+article p{margin:.6em 0}
+article ul{padding-left:1.3em}
+article code{background:var(--panel2);padding:1px 5px;border-radius:4px;font-size:.9em}
+article{overflow-wrap:anywhere}
+article pre{background:#0d0b09;border:1px solid var(--line);padding:14px;border-radius:8px;overflow:auto}
+article pre code{background:none;padding:0}
+article table{border-collapse:collapse;margin:1em 0;font-size:13px;display:block;overflow-x:auto}
+article th,article td{border:1px solid var(--line);padding:6px 10px;text-align:left}
+article th{background:var(--panel2)}
+article blockquote{border-left:3px solid var(--accent);margin:.8em 0;padding:.2em 1em;color:var(--muted)}
+.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;
+background:var(--panel2);color:var(--muted);border:1px solid var(--line)}
+.badge.pub{color:var(--ok);border-color:#2f4a3c}
+.badge.prv{color:var(--warn);border-color:#4a3f27}
+
+.page{max-width:860px;margin:0 auto;padding:24px 18px 60px}
+.dhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:10px}
+.dhead .d{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.dhead .back{margin-left:auto;font-size:12px}
+.footer{color:var(--muted);font-size:12px;margin-top:48px;border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:560px){.page{padding:16px 13px 48px}}
+</style></head><body>
+<div class="page">
+<div class="dhead">
+  <div class="d">2026-12-02</div>
+  <div><span class="lab lab-ok">確認済 19</span><span class="lab lab-warn">要検証 8</span><span class="lab lab-no">棄却 2</span></div>
+  <div class="back"><a href="../index.html#2026-12">← 一覧へ戻る</a></div>
+</div>
+<article>
+<!--CONTENT:BEGIN--><h1>デイリーブリーフ 2026-12-02</h1>
+<blockquote>2AI(codex/claude)突き合わせ + Claude審判。確度ラベルを必ず確認すること。</blockquote>
+<blockquote>一時停止中の系統: agy(意図的に無効。障害ではない)</blockquote>
+<h1>Claude/Anthropic 直近の動き 精査結果（対象: 2026-11-25〜12-02）</h1>
+<p>入力はChatGPT(codex)とClaudeの2系統だけです。片方だけが挙げた項目は、一次情報で原文を確認できたものに限り [確認済] にしました。</p>
+<h2>1. Claude Code</h2>
+<p><strong>v2.1.333（11/30）: <code>/code-review</code> が <code>REVIEW.md</code> を読むようになった / 1つのエージェントだけ停止できる</strong><br>[確認済] 両AIが一致し、changelog原文でも確認しました。ローカルレビューは、デフォルトブランチのルートにある <code>REVIEW.md</code> に従います。ワークフロー内で1つのエージェントだけを止め、他は動かし続けられます。<br>出典: https://code.claude.com/docs/en/changelog</p>
+<p><strong>v2.1.333: 待ち時間とメモリの修正</strong><br>[確認済] codexのみの主張ですが、原文と一致しました。</p>
+<ul><li><code>git status</code> が遅いと、最初のプロンプト・サブエージェント・<code>-p</code> が最大10分待っていた問題を修正。30秒で先へ進みます。</li><li>トークン数の問い合わせに応答がないと10分以上止まる問題を修正。</li><li>Code Modeのメモリ使用量が大きくなる問題を修正。</li></ul>
+<p>無人の <code>-p</code> 実行に直接効く修正です。<br>出典: 同上</p>
+<p><strong>v2.1.333: skills・ツール説明・SessionEnd の修正</strong><br>[確認済] codexのみの主張ですが、原文と一致しました。</p>
+<ul><li>同じ名前のskillフォルダが2つあると、セッションごとに別のskillが動く問題を修正。<code>/plugin</code> で警告が出ます。</li><li>モードや設定を変えた後も、古いツール説明（auto modeの文言など）が残る問題を修正。compactや <code>/clear</code> で更新されます。</li><li>zipから読み込んだプラグインで <code>SessionEnd</code> hookが失敗する問題を修正。</li></ul>
+<p>出典: 同上</p>
+<p><strong>v2.1.333: compactionが添付を貼り直さなくなった / <code>/plugin</code> に Built-in タブ / <code>plugin validate</code> に <code>Runs</code> 一覧 / <code>prompt.attachment</code> の resume 時再利用</strong><br>[確認済] Claudeのみの主張ですが、4点とも原文と一致しました。compaction後は、アップロード済みファイル・ダウンロード・保存済みのツール結果を自動で貼り直しません。必要なときにClaudeが読み直します。<br>出典: 同上</p>
+<p><strong>v2.1.332（11/25）: MCPサーバーから配られるskills（beta）と <code>PreSkillShellCommand</code> hook</strong><br>[確認済] Claudeのみの主張ですが、原文と一致しました。2.1.331以前では、設定にこのhook名があると起動時にダイアログが出ます。「MCPスキルの <code>!</code> 行は実行されない」という部分は、既知の知見と整合します。<br>出典: 同上</p>
+<p><strong>v2.1.332: モデルエイリアスと <code>--model default</code> の変更</strong><br>[確認済] 原文と一致しました。</p>
+<ul><li>Google Cloud Agent Platform と Foundry の <code>sonnet</code> が Sonnet 5.5 に、Foundry の <code>opus</code> が Opus 5.5 に変わりました。</li><li>Bedrock の <code>sonnet</code> は Sonnet 4.5 のままです。</li><li>補足: Bedrock Mantle の <code>sonnet</code> は Haiku 4.5 になっていた問題が直り、Sonnet 5 を指すようになりました。</li><li><code>--model default</code> は、指定モデルが使えないときにエラーで止まらず旧モデルへ移ります。</li></ul>
+<p>出典: 同上</p>
+<p><strong>v2.1.332: <code>computer-use</code> が予約skill名に / 表記が「cloud scheduled task」に統一</strong><br>[確認済] 原文と一致しました。<code>/routines</code> は引き続き使えます。</p>
+<p><strong>「2.1.332/333 に <code>/design-sync</code> 関連のバグ修正が入った」（Claudeの主張）</strong><br>[棄却] 版番号が違います。原文では <code>/design-sync</code> の修正は 2.1.330 にあり、2.1.332 にはデザインシステムREADMEに関する別の修正が1件あるだけです。</p>
+<h2>2. Cowork / Desktop</h2>
+<p><strong>Team向けに Chat と Cowork の統合体験が 12/1 から既定オン</strong><br>[確認済] codexのみの主張ですが、公式管理ガイドと一致しました。</p>
+<ul><li>オーナーが「Keep disabled」を選んでいれば有効になりません。</li><li>ZDR組織は対象外です。</li><li>分離した旧体験は 2027-02-01 に終わります。</li></ul>
+<p>ただし既存知見には「Unified Claude の既定オンは 11/10 と 12/17 の2段階」とあり、今回の公式記事は 12/1 です。知見の対象はDesktopの <code>desktopHome</code> 設定なので、別の話の可能性が高いと見ています。ただ、同じ話かどうかは確認していません。照合をおすすめします。<br>出典: https://support.claude.com/en/articles/18342806-set-up-and-manage-the-new-unified-claude-experience-for-your-team-organization</p>
+<p><strong>Desktop v18.19841.0（12/1、Claude Code 2.1.332 を同梱）</strong><br>[確認済] Claudeのみの主張ですが、全項目が原文と一致しました。</p>
+<ul><li>Artifactをアプリとしてインストール（beta）</li><li>split view で他のCodeセッションを開ける。Manual / Accept edits / Plan モードでは先に確認を求めます。</li><li><code>allowedWorkspaceFolders</code> で <code>mode: ro</code> のフォルダへの編集を拒否</li><li>OTel の <code>service.name</code> の既定値が <code>claude-code-desktop</code> に</li><li><strong>（破壊的変更）</strong> クラッシュ報告の送信先が Sentry から claude.ai に。Sentryのホストを塞いでも止まらなくなりました。止めるには <code>disableEssentialTelemetry: true</code> を設定します。</li><li>LibreOfficeのPythonスクリプトに <code>libreoffice-python</code> が必要に。Netpbmは削除。</li></ul>
+<p>出典: https://claude.com/docs/cowork/changelog</p>
+<p><strong>Desktop v7.37095.0（11/24、Claude Code 2.1.331 を同梱）</strong><br>[確認済] 原文と一致しました。</p>
+<ul><li><code>CLAUDE_CODE_DISABLE_SHIP</code> を追加。2.1.331 で入った <code>/ship</code> と <code>/steward</code> を無効にするための変数です。</li><li>3P環境で Design と Slides が使える（beta、既定はオフ）</li><li>macOS の Cowork/Chat で、プラグインhookがアクションをブロックできるように</li><li><code>fileCheckpointingEnabled: false</code> の場合、Rewind は会話だけを戻す</li></ul>
+<p>Claudeが「未確認のため除外」とした「<code>/ship</code> 展開中」は、このchangelogで 2.1.331 の新コマンドとして実在を確認できました。</p>
+<h2>3. Claude Design</h2>
+<p><strong>単体版 Claude Design が 12/14 に終了</strong><br>[確認済] 両AIが一致し、公式ガイドでも確認しました。単体版のチャットとコメントは移行されず、終了後に削除されます。<br>出典: https://support.claude.com/en/articles/17440474-move-from-standalone-claude-design-to-claude</p>
+<p><strong>「公開リンクは使えなくなる」（Claudeの主張）</strong><br>[棄却] 公式ガイドと食い違います。「Publish as artifact」で公開したページはArtifactになっているので、リンクは影響を受けません。一時的な公開リンクは、もともと約1時間で失効します。</p>
+<p><strong>「デザインシステムのエクスポート方法は文書化されていない」（Tygart Media）</strong><br>[要検証] 公式ガイドに一般的なエクスポート手段の記載がないのは事実です。ただし、移行に失敗した行には「Download design system」という手段が書かれているので、記事の言い方はやや言い過ぎです。</p>
+<h2>4. Claude アプリ / Platform</h2>
+<ul><li><strong>12/1: Apple Watch で音声会話 / Reflect に推定利用時間</strong> — [確認済] 両AIが一致し、公式リリースノートでも確認しました。Enterpriseでは既定でオフです。利用時間は 11/22 以降を数えます。</li><li><strong>11/30: 新しい Projects を Team/Enterprise 向けにbeta提供</strong> — [確認済] 両AIが一致しました。対象のTeam組織では 12/9 に既定でオンになります（「Keep disabled」を選べば止められます）。</li><li><strong>11/24: 月次振り返りの正式版 / Artifactのアプリ化 / 接続先アプリとのファイル送受信（beta）</strong> — [確認済] 公式リリースノートで確認しました（Claudeの主張）。</li></ul>
+<p>出典: https://support.claude.com/en/articles/12138966-release-notes</p>
+<ul><li><strong>12/1: Managed Agents を Amazon Bedrock でbeta提供</strong> — [確認済] Platformリリースノートの原文と一致しました（codexの主張）。</li><li><strong>11/30: <code>GET /v1/organizations/analytics/projects</code></strong> — [確認済] 原文と一致しました。同じ日に Compliance API も新しいProjectsに対応しています。</li></ul>
+<p>出典: https://platform.claude.com/docs/en/release-notes/overview</p>
+<ul><li><strong>11/30: Claude API での Sonnet 4.5 提供終了</strong> — [確認済] 原文と一致しました。</li><li><strong>2系統とも書いていなかった点:</strong> 同じ日に <strong>Opus 4.8 の fast mode も削除</strong>されています。<code>speed: "fast"</code> を付けて送るとエラーになります。この削除も上記の知見で扱っている事項です。</li></ul>
+<h2>5. Anthropic 公式発表・報道</h2>
+<ul><li><strong>IPO 完了（11/20）</strong> — [確認済] anthropic.com/news で確認しました。Class A株 1,127,000,000株を1株 $83.00 で売り出しています（追加分 147,000,000株を含む）。対象週より前の出来事です。</li><li><strong>未公開Claudeによる格子暗号への理論的攻撃の発表（11/30 頃）</strong> — [要検証] 2系統とも報道（AP・CBS）とX投稿だけを出典にしています。anthropic.com/news の一覧には該当記事が<strong>見当たりませんでした</strong>。検索では7月の HAWK に関する研究しか出てきませんでした。これは一次確認できなかったということで、報道が誤りだと確認したわけではありません。12/1 付けの題名なし発表が関係している可能性もありますが、確認していません。</li><li><strong>次期モデルの訓練開始を延期（AP、11/30）</strong> — [要検証] codexのみの主張です。AP記事は取得できず、検索でも9月の「開発ペースを落とすべき」という発言しか出てきませんでした。こちらも一次確認できなかったという意味で、報道が無いと確認したわけではありません。</li></ul>
+<h2>6. 実践知（コミュニティ）</h2>
+<ul><li><strong>hookのスクリプトが exit 1 でも、<code>onFailure: "block"</code> が無いとブロックされない</strong> — [要検証] 両AIが触れています（codexは公式hooks仕様、Claudeはredreamalityを根拠にしています）。今回は公式仕様の原文を確認していません。</li><li><strong>redreamality の検証（MCPスキルは Pro/Max/Ultra のみで、<code>-p</code> では使えない、など）</strong> — [要検証] Claudeのみの主張で、著者自身も実際の読み込みは検証していないと書いています。<code>!</code> 行が実行されない点だけは既知の知見と整合します。</li><li><strong>Qiita @joinclass:「対応版が changelog は 2.1.332、docs は 2.1.331 以降で食い違う」</strong> — [要検証] changelog では、2.1.331 以前で <code>PreSkillShellCommand</code> を書いた設定はダイアログを出すとされています。食い違いの出所かもしれませんが、docs側は確認していません。</li><li><strong>自動メモリの読み込みは先頭200行または25KBまで（codex）</strong> — [要検証] 公式docsは今回確認していません。</li><li><strong>CLAUDE.md を肥大化させない / A/Bテストでは読み込み範囲を記録する（Reddit）、hookが設定同期で消えた実例（Zenn）</strong> — [要検証] codexのみの主張で、個人の記録です。</li><li><strong>公式記事「Steering Claude Code」</strong> — 今週の新しい情報ではありません（6月の記事、とClaude自身が書いています）。今回は検証していません。</li></ul>
+<h2>今日の注目</h2>
+<ol><li><strong>v2.1.333 の「<code>git status</code> が遅いと <code>-p</code> が最大10分待つ」修正と、トークン数取得で止まる問題の修正。</strong> 無人のcron（<code>claude -p</code>）がたまに長く止まっていたなら、これが原因だった可能性があります。更新後に実行時間のログを比べる価値があります。</li><li><strong>v2.1.332 の <code>PreSkillShellCommand</code> と MCP skills。</strong> これまで <code>PreToolUse</code> が skill の <code>!</code> 行を止められないなら、deny床（必ず拒否する最低限のルール）に穴があったことになります。hooks の登録を見直して、手元で動作確認する価値があります。前提が 2.1.332 以上である点に注意してください。</li><li><strong>Desktop v18.19841.0 のクラッシュ報告送信先の変更（破壊的変更）と、12/1 の Team 向け統合体験の既定オン。</strong> 送信を止める手段が「Sentryのホストを塞ぐ」から <code>disableEssentialTelemetry</code> に変わりました。統合体験は既存知見の 11/10・12/17 という日付と食い違って見えるので、knowledge 側との照合が必要です。</li></ol>
+<p>Sources:</p>
+<ul><li><a href="https://code.claude.com/docs/en/changelog" rel="noopener">Claude Code changelog</a></li><li><a href="https://support.claude.com/en/articles/12138966-release-notes" rel="noopener">Claude Release notes</a></li><li><a href="https://claude.com/docs/cowork/changelog" rel="noopener">Cowork/Desktop changelog</a></li><li><a href="https://platform.claude.com/docs/en/release-notes/overview" rel="noopener">Platform release notes</a></li><li><a href="https://support.claude.com/en/articles/18342806-set-up-and-manage-the-new-unified-claude-experience-for-your-team-organization" rel="noopener">Unified Claude experience 管理ガイド</a></li><li><a href="https://support.claude.com/en/articles/17440474-move-from-standalone-claude-design-to-claude" rel="noopener">Claude Design 移行ガイド</a></li><li><a href="https://www.anthropic.com/news" rel="noopener">Anthropic News</a></li><li><a href="https://www.anthropic.com/news/discovering-cryptographic-weaknesses" rel="noopener">Discovering cryptographic weaknesses（7月）</a></li><li><a href="https://thehackernews.com/2026/07/claude-ai-just-cracked-post-quantum.html?hl=en" rel="noopener">The Hacker News（7月）</a></li><li><a href="https://www.pbs.org/newshour/nation/anthropic-ceo-says-ai-industry-needs-to-give-safety-measures-time-to-catch-up" rel="noopener">PBS（9月 Amodei発言）</a></li></ul>
+<p>後片付け: 不要（WebFetchとWebSearchだけを使い、タブ・アプリ・プロセスは起動していません）。</p><!--CONTENT:END-->
+</article>
+<div class="footer">claude-config archive · 公開ログ</div>
+</div></body></html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>デイリーブリーフ 2026-12-06 | Claude デイリーアーカイブ</title>
+<style>
+:root{--bg:#12100e;--panel:#1b1815;--panel2:#232019;--ink:#efe9df;--muted:#a99e8c;
+--line:#332e26;--accent:#d9915b;--accent2:#c96442;--ok:#6fae8a;--warn:#d8b062;--no:#c07a72;}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;
+background:var(--bg);color:var(--ink);line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.lab{display:inline-block;font-size:11px;padding:1px 7px;border-radius:99px;margin-right:5px;
+vertical-align:middle;font-variant-numeric:tabular-nums}
+.lab-ok{background:#22352b;color:var(--ok)} .lab-warn{background:#352d1a;color:var(--warn)}
+.lab-no{background:#351f1c;color:var(--no)}
+article h1{font-size:26px;margin:.2em 0 .6em;line-height:1.3}
+article h2{font-size:19px;margin:1.6em 0 .5em;padding-bottom:.25em;border-bottom:1px solid var(--line)}
+article h3{font-size:15px;margin:1.3em 0 .4em;color:var(--accent)}
+article p{margin:.6em 0}
+article ul{padding-left:1.3em}
+article code{background:var(--panel2);padding:1px 5px;border-radius:4px;font-size:.9em}
+article{overflow-wrap:anywhere}
+article pre{background:#0d0b09;border:1px solid var(--line);padding:14px;border-radius:8px;overflow:auto}
+article pre code{background:none;padding:0}
+article table{border-collapse:collapse;margin:1em 0;font-size:13px;display:block;overflow-x:auto}
+article th,article td{border:1px solid var(--line);padding:6px 10px;text-align:left}
+article th{background:var(--panel2)}
+article blockquote{border-left:3px solid var(--accent);margin:.8em 0;padding:.2em 1em;color:var(--muted)}
+.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;
+background:var(--panel2);color:var(--muted);border:1px solid var(--line)}
+.badge.pub{color:var(--ok);border-color:#2f4a3c}
+.badge.prv{color:var(--warn);border-color:#4a3f27}
+
+.page{max-width:860px;margin:0 auto;padding:24px 18px 60px}
+.dhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:10px}
+.dhead .d{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.dhead .back{margin-left:auto;font-size:12px}
+.footer{color:var(--muted);font-size:12px;margin-top:48px;border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:560px){.page{padding:16px 13px 48px}}
+</style></head><body>
+<div class="page">
+<div class="dhead">
+  <div class="d">2026-12-06</div>
+  <div><span class="lab lab-ok">確認済 22</span><span class="lab lab-warn">要検証 12</span><span class="lab lab-no">棄却 1</span></div>
+  <div class="back"><a href="../index.html#2026-12">← 一覧へ戻る</a></div>
+</div>
+<article>
+<!--CONTENT:BEGIN--><h1>デイリーブリーフ 2026-12-06</h1>
+<blockquote>2AI(codex/claude)突き合わせ + Claude審判。確度ラベルを必ず確認すること。</blockquote>
+<blockquote>一時停止中の系統: agy(意図的に無効。障害ではない)</blockquote>
+<h1>Claude/Anthropic 直近の動き：審判まとめ（対象期間 2026-11-30〜12-06）</h1>
+<p>公式3ソース（claude.com/changelog、platform.claude.com のリリースノート、Claude Code changelog 2.1.333〜2.1.337）と、Design・Projects・統合体験の個別ページを直接読んで照合しました。公式の changelog には 11/28・11/29・12/5・12/6 のエントリーはありませんでした。</p>
+<hr>
+<h2>A. Claude Code（重点）</h2>
+<h3>A-1. 自動圧縮が多くの1Mモデルで約400Kから発動（v2.1.334, 12/1）</h3>
+<p><strong>[確認済]</strong> 両AIが一致し、changelog 原文とも合っています。<code>-p</code> と SDK での実行も対象です。第三者プロバイダ経由やテレメトリ無効の環境ではすでに有効で、それ以外は段階的に展開中です。</p>
+<ul><li>ただし、両AIの「<code>/config</code> に設定欄が追加された」は原文で確認できませんでした。原文は「see <code>/autocompact</code>」です。この部分だけ [要検証] とします。</li><li>出典: https://code.claude.com/docs/en/changelog</li></ul>
+<h3>A-2. 圧縮後にアップロードファイル・ダウンロード・保存済みツール結果を再添付しなくなった（v2.1.333, 11/30）</h3>
+<p><strong>[確認済]</strong> Claude 単独の主張でしたが、原文で一致を確認しました。必要になれば Claude が読み直します。</p>
+<ul><li>出典: 同上</li></ul>
+<h3>A-3. <code>--allowedTools</code> / <code>--tools</code> は1つの値にまとめて渡す（v2.1.333）、関連する退行の修正（v2.1.337）</h3>
+<p><strong>[確認済]</strong>。v2.1.337 では、古いツール名や裸の <code>*</code> を指定すると起動が止まる 2.1.333 からの退行が修正されています。両AIともこの修正には触れていませんでした。</p>
+<ul><li>出典: 同上</li></ul>
+<h3>A-4. <code>claude -p</code>・SDK で auto mode が操作を確認できないと <code>is_error: true</code>・終了コード1（v2.1.337, 12/4）</h3>
+<ul><li>出典: 同上</li></ul>
+<h3>A-5. 実行中の skill を「バックグラウンドで実行」できる（v2.1.337）</h3>
+<p><strong>[確認済]</strong> 両AIが一致し、原文とも合っています。対象は Desktop・クラウド・Remote Control のセッションで、第三者プロバイダは除外です。frontmatter に <code>background: false</code> を書くと会話内に残ります。</p>
+<ul><li>出典: 同上</li></ul>
+<h3>A-6. <code>/design-sync</code> が圧縮後の再開時に他者の新しい編集を上書きする問題を修正（v2.1.335, 12/3）</h3>
+<p><strong>[確認済]</strong> codex 単独でしたが、原文で確認しました。artifact の更新も同じ修正の対象です。</p>
+<ul><li>出典: 同上</li></ul>
+<h3>A-7. Desktop の Code タブでプロジェクト設定のサブエージェントモデルが効かない問題を修正（v2.1.335）</h3>
+<p><strong>[確認済]</strong> codex 単独でしたが、原文で確認しました。対象は Haiku / Sonnet / Opus の指定です。</p>
+<ul><li>出典: 同上</li></ul>
+<h3>A-8. v2.1.335 の追加機能：<code>claude mcp add --web</code>・<code>Interrupt</code> hook・<code>/access</code>・<code>/claude-api harness-audit</code>・computer use 承認の失効</h3>
+<p><strong>[確認済]</strong> Claude 単独でしたが、すべて原文と一致しました。computer use の承認は2時間使わないと失効し（クリップボードとシステムショートカットは30分）、承認から24時間で必ず失効します。</p>
+<ul><li>出典: 同上</li></ul>
+<h3>A-9. Enterprise Admin Console からの hooks・ステータスライン配布と <code>allowedAdminConsoleOrgUUIDs</code>（v2.1.336）</h3>
+<p><strong>[確認済]</strong> 両AIが一致し、原文とも合っています。<code>allowedAdminConsoleOrgUUIDs</code> は <code>forceLoginOrgUUID</code> と違い、API キーやトークンも使えるままです。</p>
+<ul><li>出典: 同上</li></ul>
+<h3>A-10. Glob の対象をフォルダ内に限定・遅い git 環境での30秒待ちを修正（v2.1.336）</h3>
+<p><strong>[確認済]</strong> 両AIが一致し、原文とも合っています。原文にはほかに、<strong>WebFetch が30秒間データを受け取れないと打ち切る</strong>変更（<code>CLAUDE_CODE_WEBFETCH_SILENCE_MS</code> で調整、0で無効）と、<code>/code-review</code> が REVIEW.md のルールを一部読み飛ばす問題の修正があります。どちらも両AIは触れていませんでした。</p>
+<ul><li>出典: 同上</li></ul>
+<h3>A-11. <code>/code-review</code> の REVIEW.md 対応（2.1.333 はルート、2.1.334 はフォルダ単位）</h3>
+<p><strong>[確認済]</strong> Claude 単独でしたが、原文で確認しました。</p>
+<ul><li>出典: 同上</li></ul>
+<h3>A-12. Code Mode の誤計数による早期圧縮と、複数 Skill 呼び出し時の重複送信を修正（v2.1.334）</h3>
+<p><strong>[確認済]</strong> codex 単独でしたが、原文で確認しました。重複していたのはエージェント一覧と MCP サーバーの指示です。</p>
+<ul><li>出典: 同上</li></ul>
+<h3>A-13. 2.1.333 のその他の修正（effort の hooks 伝達、同名 MCP の説明混在、<code>FileChanged</code>）</h3>
+<p><strong>[確認済]（Claude の記述は範囲がやや広い）</strong> effort の件は原文では「<strong>モデルのフォールバック後に</strong>」親会話の effort を hooks やシェルコマンドに渡していた不具合に限られます。</p>
+<ul><li>出典: 同上</li></ul>
+<h3>A-14. 単一AIの主張で、今回の原文抜粋では確認できなかった Claude Code 項目</h3>
+<p><strong>[要検証]</strong> 以下は一次確認できていないだけで、誤りと判定したわけではありません。</p>
+<ul><li>2.1.334：Grep が使う ignore ファイルが減った／<code>/model</code> の検索ボックス（Claude）</li><li>2.1.335：Tab 補完（Claude）</li><li>2.1.336：再開・長時間セッションのメモリ使用量改善／<code>/reload-plugins</code> 後に hooks が欠ける問題の修正（codex）</li><li>2.1.336：退役モデルを <code>/model</code> で非表示／auto mode が審査する Bash・PowerShell の範囲拡大／大きな diff でのフリーズとワークツリー終了時のハングの修正／Bedrock・Foundry でのベース URL 指定（Claude）。なお、取得した原文では 2.1.336 の Changed は macOS の computer use の安全ルール更新でした。</li><li>2.1.337：<code>/plugin install &lt;git&gt;</code> を1ステップで実行／圧縮後に MCP ツールが再読み込みされない問題の修正（Claude）</li></ul>
+<p><code>built_in</code> のフィールドは原文で確認済みです。</p>
+<hr>
+<h2>B. Cowork（重点）</h2>
+<h3>B-1. Team で Chat と Cowork の統合体験が既定で有効に（12/1）</h3>
+<p><strong>[確認済]</strong> codex 単独でしたが、公式ヘルプで確認しました。オーナーが無効のままにした組織は除きます。</p>
+<ul><li>「Cloud code execution and file creation」が有効であることが条件です。</li><li>ZDR 組織はまだ対象外です。</li><li>分離型の旧体験は 2027-02-01 に終了します。</li><li>利用集計は「Chat and Cowork unified」という区分で報告されます。</li><li>Claude の「今週の Cowork 公式エントリーなし」は changelog 上では正しい（関連記載は 11/24 のエントリー内）ので、codex とは矛盾しません。</li><li>出典: https://support.claude.com/en/articles/18342806-set-up-and-manage-the-new-unified-claude-experience-for-your-team-organization</li></ul>
+<h3>B-2. VentureBeat「Cowork を廃止して Claude に統合」（Claude 引用、今週の記事ではない）</h3>
+<p><strong>[要検証]</strong> 本文は確認していません。見出しの「killing off」という表現は公式ヘルプの「統合」と温度差があります。</p>
+<hr>
+<h2>C. Claude Design（重点）</h2>
+<h3>C-1. Claude Design が本体に統合され、単体サイトは 12/14 に閉鎖（12/1）</h3>
+<p><strong>[確認済]</strong> 両AIが一致し、公式とも合っています。</p>
+<ul><li>全プランで artifact の一種として使えます。</li><li>単体サイトのプロジェクトは「Move to Claude」で移すか、ZIP でダウンロードします。</li><li><strong>チャットとコメントはどちらの方法でも引き継がれません。</strong></li><li><strong>移行は取り消せず</strong>、元のプロジェクトは読み取り専用になります。</li><li>Move to Claude は有料プランへ段階的に展開中です。</li><li>出典: https://claude.com/changelog/claude-design-has-moved-into-claude</li></ul>
+<hr>
+<h2>D. Claude アプリ・プラン</h2>
+<h3>D-1. 新しい Projects が Team / Enterprise でベータ提供（11/30）</h3>
+<p><strong>[確認済]</strong> 公式記事で確認しました。</p>
+<ul><li>Team の対象組織は 12/9 から既定でオンになります（オーナーが「Keep disabled」を選べば無効のまま）。</li><li>Enterprise はオーナーが手動で有効化します。</li><li>既存のプロジェクトは「classic projects」として引き続き使え、新形式への移行は任意です。</li><li>Claude が「（未確認）」としていた 12/9 の日付は、公式で確認できました。</li><li>出典: https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise</li></ul>
+<h3>D-2. 公式 changelog で確認した各項目</h3>
+<p><strong>[確認済]</strong> 両AIが一致し、いずれも claude.com/changelog にエントリーがありました。</p>
+<ul><li>Apple Watch 版（12/1）</li><li>auto-connect の一般提供（12/1）</li><li>Team 向け Plugins ページの展開開始（11/30）</li><li>モバイルアプリからの組織アクセス制御（12/2）</li><li>Purview の機密ラベルによるブロックの一般提供（12/2）</li><li>出典: https://claude.com/changelog</li></ul>
+<h3>D-3. Claude Science が Claude 内に移行（12/2）</h3>
+<p><strong>[確認済]</strong> Claude 単独でしたが、changelog に「Access to Claude Science is moving into Claude」のエントリーがあります。「Pro/Max/Ultra から順次」「単体アプリのチャットやファイルは移行されない」という細部は二次情報のみなので <strong>[要検証]</strong> です。</p>
+<h3>D-4. 月次の振り返りに推定利用時間を表示（Claude、出典は Releasebot）</h3>
+<p><strong>[要検証]</strong> 期間内の公式 changelog には該当エントリーがありません。月次振り返りのエントリーは 11/24 付けが1件あるだけで、期間外です。実在しないと判定したのではなく、一次確認ができなかったという意味です。</p>
+<hr>
+<h2>E. 開発者プラットフォーム（API）</h2>
+<h3>E-1. Sonnet 4.5 の API 提供終了（11/30）</h3>
+<p><strong>[確認済]</strong> 両AIが一致し、公式とも合っています。<code>claude-sonnet-4-5-20250929</code> と <code>claude-sonnet-4-5</code> はエラーを返し、移行先には Sonnet 5.5 が推奨されています。</p>
+<ul><li>出典: https://platform.claude.com/docs/en/release-notes/overview</li></ul>
+<h3>E-2. Opus 4.8 の fast mode 廃止（11/30）</h3>
+<p><strong>[確認済]</strong> Claude 単独でしたが、公式で確認しました。<code>speed: "fast"</code> を付けるとエラーになります。Managed Agents で該当設定を使っている場合は更新が必要で、更新すると新しいエージェントバージョンが作られます。</p>
+<h3>E-3. Analytics API と Compliance API が新 Projects に対応（11/30）</h3>
+<p><strong>[確認済]</strong> Claude 単独でしたが、公式で確認しました。新 Projects は <code>is_coordinated: true</code> で、ID は <code>chan_</code> で始まります。補足すると、Analytics API のエンドポイントは <code>GET /v1/organizations/analytics/projects</code> で、Enterprise 向けです。</p>
+<h3>E-4. Managed Agents の Amazon Bedrock 対応ベータ（12/1）／Terraform プロバイダのベータ（12/3）／Inference hooks のファイル検査ベータ（12/4、Enterprise）</h3>
+<p><strong>[確認済]</strong> 両AIが一致し、公式とも合っています。Terraform の source は <code>anthropics/anthropic</code> です。</p>
+<h3>E-5. AWS AI Factories 経由のオンプレミス推論（Claude、出典は Releasebot）</h3>
+<p><strong>[要検証]</strong> 公式 changelog とリリースノートのどちらにも、期間内の該当エントリーは見当たりませんでした。存在しないとは判定していません。</p>
+<hr>
+<h2>F. 実践知・コミュニティ</h2>
+<table><thead><tr><th>項目</th><th>確度</th><th>要約</th></tr></thead><tbody><tr><td>CLAUDE.md を軽く保ち、強制したいルールは hooks で（codex: Reddit と公式 Best practices、Claude: Steering 記事）</td><td>[確認済]（方針は両AIで一致）</td><td>公式も、確実に守らせたいルールは hooks・permissions で強制するよう案内しています。「サブディレクトリの CLAUDE.md は圧縮で失われる」という Claude の記述は、今回は原文を再確認していないので細部は [要検証] です。</td></tr><tr><td>Zenn「1リクエストの入力を 490k→260k に、チケットあたりは15%減」（Claude）</td><td>[要検証]</td><td>単一AI・単一記事の数値で、著者が独自に重み付けしています。</td></tr><tr><td>Reddit の運用報告（引き継ぎ用 skill、レビュー基準を先に決めさせる、遅延・消費増加）（codex）</td><td>[要検証]</td><td>投稿日も効果も確認できていません。</td></tr><tr><td>ClaudeCowork.com の Projects 活用 Tips（codex）</td><td>[要検証]</td><td>非公式サイトです。</td></tr><tr><td>Anthropic と OpenAI の暗号脆弱性に関する共同声明、ML-KEM/ML-DSA への量子攻撃（Claude）</td><td>[要検証]</td><td>公式ページを一次確認できていません。</td></tr><tr><td>解決済みとされた古い jailbreak がまだ通るという主張（Claude）</td><td>[要検証]</td><td>研究者個人の主張で、Anthropic の見解は確認できていません。</td></tr></tbody></table>
+<p><strong>[棄却]</strong> 両AIの間で正面から矛盾する項目はありませんでした。訂正した点は A-4（拒否ではなく「確認できなかった」場合）と A-13（effort はフォールバック後に限る）で、どちらも誤りではなく範囲の言い過ぎです。</p>
+<hr>
+<h2>今日の注目</h2>
+<ol><li><strong>v2.1.337 の「auto mode が確認できない操作で <code>claude -p</code> が終了コード1」（A-4）</strong></li></ol>
+<p>cron で動かしている <code>claude -p</code>（ブリーフ収集・検証パイプライン）が、これまで成功扱いだった実行で失敗を返すようになる可能性があります。終了コードを見て再試行やアラートを出している箇所の棚卸しと、<code>CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR</code> を使うかどうかの判断が必要です。既存知見の auto-mode 系3件と合わせて確認する価値が高い項目です。</p>
+<ol><li><strong>Claude Design 単体サイトの閉鎖（12/14、残り8日）（C-1）</strong></li></ol>
+<p>移行は取り消せず、チャットとコメントは引き継がれません。期限があるので、残っているプロジェクトの移行か ZIP 保存を今週中に判断する必要があります。あわせて v2.1.335 の <code>/design-sync</code> 上書き修正（A-6）が入った版で運用しているかも確認してください。</p>
+<ol><li><strong>v2.1.336 の WebFetch 30秒無通信打ち切り（A-10）と v2.1.333 の圧縮後の再添付停止（A-2）</strong></li></ol>
+<p>どちらも両AIが拾わなかったか、片方だけが拾った変更ですが、WebFetch を多用するブリーフ収集に直接効きます。応答の遅いサイトの取得が途中で切れていないか、圧縮をまたいで前提にしていた添付がないかを、実行ログで確認する価値があります。</p>
+<hr>
+<p>Sources:</p>
+<ul><li>https://code.claude.com/docs/en/changelog</li><li>https://claude.com/changelog</li><li>https://claude.com/changelog/claude-design-has-moved-into-claude</li><li>https://platform.claude.com/docs/en/release-notes/overview</li><li>https://support.claude.com/en/articles/18342806-set-up-and-manage-the-new-unified-claude-experience-for-your-team-organization</li><li>https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise</li></ul>
+<p>後片付け：WebFetch しか使っておらず、タブ・アプリ・プロセスは開いていないため対象はありません。</p><!--CONTENT:END-->
+</article>
+<div class="footer">claude-config archive · 公開ログ</div>
+</div></body></html>

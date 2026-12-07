@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>デイリーブリーフ 2026-12-08 | Claude デイリーアーカイブ</title>
+<style>
+:root{--bg:#12100e;--panel:#1b1815;--panel2:#232019;--ink:#efe9df;--muted:#a99e8c;
+--line:#332e26;--accent:#d9915b;--accent2:#c96442;--ok:#6fae8a;--warn:#d8b062;--no:#c07a72;}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;
+background:var(--bg);color:var(--ink);line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.lab{display:inline-block;font-size:11px;padding:1px 7px;border-radius:99px;margin-right:5px;
+vertical-align:middle;font-variant-numeric:tabular-nums}
+.lab-ok{background:#22352b;color:var(--ok)} .lab-warn{background:#352d1a;color:var(--warn)}
+.lab-no{background:#351f1c;color:var(--no)}
+article h1{font-size:26px;margin:.2em 0 .6em;line-height:1.3}
+article h2{font-size:19px;margin:1.6em 0 .5em;padding-bottom:.25em;border-bottom:1px solid var(--line)}
+article h3{font-size:15px;margin:1.3em 0 .4em;color:var(--accent)}
+article p{margin:.6em 0}
+article ul{padding-left:1.3em}
+article code{background:var(--panel2);padding:1px 5px;border-radius:4px;font-size:.9em}
+article{overflow-wrap:anywhere}
+article pre{background:#0d0b09;border:1px solid var(--line);padding:14px;border-radius:8px;overflow:auto}
+article pre code{background:none;padding:0}
+article table{border-collapse:collapse;margin:1em 0;font-size:13px;display:block;overflow-x:auto}
+article th,article td{border:1px solid var(--line);padding:6px 10px;text-align:left}
+article th{background:var(--panel2)}
+article blockquote{border-left:3px solid var(--accent);margin:.8em 0;padding:.2em 1em;color:var(--muted)}
+.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;
+background:var(--panel2);color:var(--muted);border:1px solid var(--line)}
+.badge.pub{color:var(--ok);border-color:#2f4a3c}
+.badge.prv{color:var(--warn);border-color:#4a3f27}
+
+.page{max-width:860px;margin:0 auto;padding:24px 18px 60px}
+.dhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:10px}
+.dhead .d{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.dhead .back{margin-left:auto;font-size:12px}
+.footer{color:var(--muted);font-size:12px;margin-top:48px;border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:560px){.page{padding:16px 13px 48px}}
+</style></head><body>
+<div class="page">
+<div class="dhead">
+  <div class="d">2026-12-08</div>
+  <div></div>
+  <div class="back"><a href="../index.html#2026-12">← 一覧へ戻る</a></div>
+</div>
+<article>
+<!--CONTENT:BEGIN--><h1>デイリーブリーフ 2026-12-08</h1>
+<blockquote>2AI(codex/claude)突き合わせ + Claude審判。確度ラベルを必ず確認すること。</blockquote>
+<blockquote>一時停止中の系統: agy(意図的に無効。障害ではない)</blockquote>
+<h1>審判結果：Claude/Anthropic の直近の動き（2026-12-01〜12-08）</h1>
+<p><strong>前提</strong>：今回の情報源は ChatGPT(codex) と Claude の2系統だけです。一次情報は code.claude.com の changelog と Code Mode 文書、claude.com の changelog、Desktop/Cowork の changelog、anthropic.com/news、support.claude.com を直接読んで確認しました。「一次確認できず」は「存在しない」という意味ではありません。</p>
+<hr>
+<h2>A. Claude Code（最重要）</h2>
+<p><strong>A-1. v2.1.339（12/7）：サブエージェントのモデル選択改善／再開後の二重送信修正／<code>/btw</code> のキャッシュ修正</strong> ［確認済］</p>
+<ul><li>頼まれていないのにセッションより高いモデルを選ぶケースを抑えました。</li><li>休止後や再開後の最初のメッセージが二重に送信・計上される不具合と、休止後の <code>/btw</code> で会話全体の料金が再び発生する不具合を修正しました。<code>/btw</code> は <code>promptCacheTtl</code> に従うようになりました。</li><li>2系統とも同じ内容で、原文とも一致しました。</li><li>https://code.claude.com/docs/en/changelog</li></ul>
+<p><strong>A-2. v2.1.339：hooks・プラグインまわりの変更</strong> ［確認済］</p>
+<ul><li>開いているセッションに、新しく入れたプラグインが自動で読み込まれるようになりました。</li><li>会社のプロキシ越しで Bash sandbox が有効な場合、HTTP hooks の送信先を <code>sandbox.network.allowedDomains</code> に書く必要があります。</li><li>macOS の computer use は macOS 14 以降が必須になり、Desktop の拒否アプリ一覧にあるアプリも拒否するようになりました（後半は原文のみにある記述です）。</li><li>auto mode の組み込み安全チェックが終わった後、ツール入力を書き換える hook の扱いが変わることへの警告が追加されました。この項目は Claude だけが挙げていましたが、原文で確認しました。</li><li>2.1.338 は changelog に載っていません（欠番の可能性。確認できたのは「掲載なし」という点だけです）。</li></ul>
+<p><strong>A-3. v2.1.339：Code Mode に Remote Control・<code>/background</code>・<code>/fork</code> を追加</strong> ［確認済。ただし文書と食い違いあり］</p>
+<ul><li>changelog 原文で確認しました（codex のみが記載）。</li><li>一方、Code Mode の文書の制限事項には、まだ次のように書かれています。</li><li>Remote Control は使えない</li><li>バックグラウンドセッションにできない</li><li><code>/fork</code> はバックグラウンドのコピーを開始できない</li><li>文書の更新が遅れている可能性があります。</li></ul>
+<p><strong>A-4. v2.1.337（12/4）：実行中の skill を「Run in background」に回せるように、<code>background: false</code> で会話内に留める</strong> ［確認済］</p>
+<ul><li>第三者プロバイダーは対象外です。2系統が一致しています。</li></ul>
+<p><strong>A-5. v2.1.337：<code>/plugin install &lt;git アドレス | owner/repo&gt;</code> と、hooks に渡す MCP 情報への <code>built_in</code> 追加</strong> ［確認済］</p>
+<ul><li>どちらも原文と一致しました。</li></ul>
+<p><strong>A-6. v2.1.335（12/3）：<code>claude mcp add --web</code>（有料プラン向け）、<code>/claude-api harness-audit</code>、<code>Interrupt</code> hook イベント</strong> ［確認済］</p>
+<ul><li>3つとも原文で確認しました。</li></ul>
+<p><strong>A-7. v2.1.335：Enterprise Admin Console の組織で「Allow local MCP servers」がオフだと、ローカル MCP を停止</strong> ［確認済］</p>
+<ul><li>Claude は Qiita 経由で記載していました。原文には「管理者の allowlist に名前があれば例外」という条件が付いています。</li></ul>
+<p><strong>A-8. v2.1.335：クラウドセッションでリポジトリの <code>.claude/skills</code> を読み込み／thrashing エラーで CLAUDE.md などを名指し</strong> ［確認済］</p>
+<ul><li>原文では「<code>.claude/skills</code> 内の plugins と mods を読み込む」と書かれています。</li><li><code>../</code> でプラグインのフォルダ外を参照する hook はクラウドでは失敗し、シェルコマンドを止めることがあります。</li></ul>
+<p><strong>A-9. v2.1.336（12/3）：Admin Console から hooks と status line を配布、Remote Control から teammate の許可要求に回答、自動 compaction が諦めたことを示す行を追加</strong> ［確認済］</p>
+<ul><li>いずれも原文と一致しました。</li></ul>
+<p><strong>A-10. 「REVIEW.md の一部ルールを読み飛ばす問題の修正（150,000バイト超、括弧を含むフォルダ名）」</strong> ［確認済。ただし版数を訂正］</p>
+<ul><li>Claude はこれを v2.1.336 としていましたが、原文では <strong>v2.1.337</strong> です。内容は一致しています。</li></ul>
+<p><strong>A-11. v2.1.334（12/1）：auto-compact の既定が約400K に／<code>/config</code> に Auto-compact window 行を追加／フォルダ単位の REVIEW.md 対応／管理下の PostToolUse hook の書き換えが使えない場合にエラーを返す</strong> ［確認済］</p>
+<ul><li>Claude が挙げた <code>/autocompact 1m</code> という書き方は、今回読めた changelog の範囲では見つかりませんでした（一次確認できず）。</li></ul>
+<p><strong>A-12. Code Mode の仕様（既定オフ、<code>CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1</code>、サブエージェントでは <code>tools</code> に <code>REPL</code> を追加、auto mode の分類器はコード単位で審査、PreToolUse には <code>cd 'app' &amp;&amp; git push</code> の形で届く）</strong> ［確認済］</p>
+<ul><li>文書の記述と一致しました。</li></ul>
+<p><strong>A-13. HN「Claude Code がユーザーのトークンでフィードバックの下書きを作っている」（12/6）</strong> ［要検証］</p>
+<ul><li>Claude だけが挙げた項目で、課金の主張は裏付けが取れていません。</li><li>関連する一次情報として、v2.1.336 に「損失のないミスでは、Claude が下書きするフィードバックの提案頻度を下げる」という変更があります。</li></ul>
+<p><strong>A-14. <code>disableBypassPermissionsMode</code> の追加</strong> ［要検証］</p>
+<ul><li>2.1.334〜339 の changelog には記載がありませんでした。一次確認できなかったというだけで、存在しないことを確認したわけではありません。</li></ul>
+<h2>B. Cowork / Claude Desktop</h2>
+<p><strong>B-1. Desktop v18.35363.2（12/4、Claude Code 2.1.335 を同梱）</strong> ［確認済］</p>
+<ul><li>Cowork タスクがサイドバーから消える問題、ネットワークドライブ上のファイル消失を修正しました。</li><li>承認カードは Cmd/Ctrl+Enter で1回許可、Esc で拒否になりました。</li><li>新設定「Sessions with no folder」（既定オフ）が追加されました。</li><li><code>npm test | tail</code> のようにパイプ越しの失敗が成功と表示される問題、worktree の作業が消える問題を修正しました。</li><li>Claude だけが挙げた項目ですが、原文とすべて一致しました。</li><li>https://claude.com/docs/cowork/changelog</li></ul>
+<p><strong>B-2. Code Mode が Desktop の Code タブに来る予告（12/2）</strong> ［確認済］</p>
+<ul><li>組織で無効のままにするには、managed settings で <code>CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=0</code> を設定します。第三者プロバイダーの場合は <code>REPL</code> を <code>disabledBuiltinTools</code> に入れます。</li></ul>
+<p><strong>B-3. Team でチャットと Cowork の統合体験を 12/1 から既定オン、旧来の分離体験は 2027/2/1 に終了、ZDR 組織は対象外</strong> ［確認済］</p>
+<ul><li>サポート記事で確認しました。12/1 までに「Keep disabled」を選んだ組織と、Cloud code execution がオフの組織は除外されます。</li></ul>
+<p><strong>B-4. 「統合設定は 12/8 までに管理者が明示設定を」（jazz.security）</strong> ［要検証］</p>
+<ul><li>一次情報で確認できた期日は 12/1・12/17・2027/2/1 で、12/8 という日付はどこにも出てきません。二次情報の独自の解釈である可能性がありますが、誤りだとは断定できません。</li></ul>
+<p><strong>B-5. 12/7 Cowork に影響した障害（解決済み）</strong> ［要検証］</p>
+<ul><li>status.claude.com は今回確認していません。</li></ul>
+<h2>C. Claude Design</h2>
+<p><strong>C-1. Claude Design が Claude 本体に移行、claude.ai/design は 12/14 に閉鎖（12/1）</strong> ［確認済］</p>
+<ul><li>2系統が一致し、claude.com の changelog でも確認しました。</li><li>Claude が挙げた「チャットとコメントは移行されない」「移行は取り消せない」という細部は、今回は記事本文を読んでいないため未照合です。</li></ul>
+<h2>D. Claude / Anthropic 全般・プラットフォーム</h2>
+<p><strong>D-1. Inference hooks で、アップロードされたファイルを保存前に検査（beta、12/4）</strong> ［確認済］</p>
+<ul><li>2系統が一致し、一次情報でも確認しました。</li><li>https://claude.com/changelog/inference-hooks-check-uploaded-files</li></ul>
+<p><strong>D-2. Terraform provider の beta 公開（12/3）</strong> ［確認済］</p>
+<ul><li>2系統が一致し、一次情報でも確認しました。</li><li>https://claude.com/changelog/manage-claude-platform-with-terraform</li></ul>
+<p><strong>D-3. モバイルアプリからの組織アクセス制御、Purview 機密ラベルによる遮断の GA（12/2）</strong> ［確認済］</p>
+<ul><li>codex のみが挙げた項目です。後者が「best-effort」であることも一次情報と一致しました。</li></ul>
+<p><strong>D-4. Claude Science が Claude 本体へ統合（12/2）</strong> ［確認済］</p>
+<ul><li>codex のみが挙げた項目で、一次情報で確認しました。</li></ul>
+<p><strong>D-5. Claude Managed Agents が Amazon Bedrock で beta 提供（12/1）</strong> ［確認済］</p>
+<ul><li>Claude のみが挙げた項目で、claude.com の changelog で確認しました。</li></ul>
+<p><strong>D-6. Sonnet 4.5 の退役と Opus 4.8 fast mode の廃止（11/30）</strong> ［確認済］</p>
+<ul><li>Sonnet 4.5 の退役は changelog で確認しました。</li></ul>
+<p><strong>D-7. Anthropic と OpenAI の暗号技術に関する共同声明（12/5）</strong> ［確認済］</p>
+<ul><li>2系統が一致し、newsroom でも確認しました。</li></ul>
+<p><strong>D-8. 「Joint statement on transition to post-quantum cryptography」（12/2）</strong> ［確認済］</p>
+<ul><li>D-7 とは<strong>別の声明</strong>です。Amazon・Apple・Google・Microsoft など9社の連名で、NIST の耐量子暗号標準への早期移行を支持する内容です。Claude はタイトルしか確認できていませんでしたが、今回本文を確認しました。</li></ul>
+<p><strong>D-9. 研究記事「Measuring model capabilities for pacing the frontier」（12/4、Jared Kaplan）</strong> ［確認済］</p>
+<ul><li>newsroom で確認しました。</li></ul>
+<p><strong>D-10. Fortune「両社は耐量子暗号への移行を2027年前半に前倒し」</strong> ［要検証］</p>
+<ul><li>二次情報のみで、一次情報との照合はしていません。</li></ul>
+<p><strong>D-11. Anthropic が 12/21 に Nasdaq-100 に組み入れ（CNBC）</strong> ［要検証］</p>
+<ul><li>1系統・二次情報のみです。</li></ul>
+<p><strong>D-12. 次期フロンティアモデルの事前学習が6週間遅延</strong> ［要検証］</p>
+<ul><li>1系統で、出典はニュースダイジェストだけです。一次情報は見つかりませんでした。</li></ul>
+<h2>E. コミュニティの実践知（いずれも1系統・個人の報告）</h2>
+<p><strong>E-1. CLAUDE.md を25行に絞り、タスクごとに <code>/clear</code>（Reddit）</strong> ［要検証］</p>
+<ul><li>効果は未確認です。</li></ul>
+<p><strong>E-2. hooks は「動いた証拠」まで設計する／<code>Edit|Write</code> の matcher ではシェル経由の書き換えを拾えない（note）</strong> ［要検証］</p>
+<ul><li>個人記事です。ただ、後半の matcher の話は、Code Mode 文書の「各部分を検査せよ」という方針と同じ方向です。</li></ul>
+<p><strong>E-3. キャッシュの書き込み／読み出しを分けて集計（Qiita）、launchd による無人運用の台帳設計（Zenn）</strong> ［要検証］</p>
+<ul><li>いずれも測定値は未確認です。</li></ul>
+<p><strong>E-4. 400K 設定でも実際の圧縮は約367K で始まる、Lydia Hallie の説明</strong> ［要検証］</p>
+<ul><li>二次情報のみで、文書原文では未確認です。</li></ul>
+<p><strong>E-5. r/ClaudeAI の品質に関する議論</strong> ［要検証］</p>
+<ul><li>報告が割れており、性能劣化の証拠としては扱えません。</li></ul>
+<hr>
+<h2>今日の注目</h2>
+<ol><li><strong>v2.1.339 の hooks 関連2件（HTTP hooks の <code>allowedDomains</code> 必須化、auto mode 後にツール入力を書き換える hook への警告）</strong></li></ol>
+<ul><li>deny 床と hooks を前提に組んでいる自動化に直接影響する可能性があります。</li><li>手元の HTTP hook の有無と、<code>updatedInput</code> 系の hook があるかを棚卸しする価値があります。</li></ul>
+<ol><li><strong>v2.1.339 のサブエージェントのモデル選択抑制と、再開後の二重計上の修正</strong></li></ol>
+<ol><li><strong>Code Mode：changelog（2.1.339 で Remote Control・<code>/fork</code> を追加）と文書（使えないと記載）の食い違い</strong></li></ol>
+<ul><li>どちらが正しいかで運用判断が変わるため、実機で <code>/fork</code> と Remote Control が Code Mode 下で動くかを確かめる価値があります。</li></ul>
+<p>後片付け：ブラウザやアプリ、プロセスは起動していません（Web 取得のみです）。</p><!--CONTENT:END-->
+</article>
+<div class="footer">claude-config archive · 公開ログ</div>
+</div></body></html>

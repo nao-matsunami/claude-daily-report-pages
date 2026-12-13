@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>デイリーブリーフ 2026-12-14 | Claude デイリーアーカイブ</title>
+<style>
+:root{--bg:#12100e;--panel:#1b1815;--panel2:#232019;--ink:#efe9df;--muted:#a99e8c;
+--line:#332e26;--accent:#d9915b;--accent2:#c96442;--ok:#6fae8a;--warn:#d8b062;--no:#c07a72;}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;
+background:var(--bg);color:var(--ink);line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.lab{display:inline-block;font-size:11px;padding:1px 7px;border-radius:99px;margin-right:5px;
+vertical-align:middle;font-variant-numeric:tabular-nums}
+.lab-ok{background:#22352b;color:var(--ok)} .lab-warn{background:#352d1a;color:var(--warn)}
+.lab-no{background:#351f1c;color:var(--no)}
+article h1{font-size:26px;margin:.2em 0 .6em;line-height:1.3}
+article h2{font-size:19px;margin:1.6em 0 .5em;padding-bottom:.25em;border-bottom:1px solid var(--line)}
+article h3{font-size:15px;margin:1.3em 0 .4em;color:var(--accent)}
+article p{margin:.6em 0}
+article ul{padding-left:1.3em}
+article code{background:var(--panel2);padding:1px 5px;border-radius:4px;font-size:.9em}
+article{overflow-wrap:anywhere}
+article pre{background:#0d0b09;border:1px solid var(--line);padding:14px;border-radius:8px;overflow:auto}
+article pre code{background:none;padding:0}
+article table{border-collapse:collapse;margin:1em 0;font-size:13px;display:block;overflow-x:auto}
+article th,article td{border:1px solid var(--line);padding:6px 10px;text-align:left}
+article th{background:var(--panel2)}
+article blockquote{border-left:3px solid var(--accent);margin:.8em 0;padding:.2em 1em;color:var(--muted)}
+.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;
+background:var(--panel2);color:var(--muted);border:1px solid var(--line)}
+.badge.pub{color:var(--ok);border-color:#2f4a3c}
+.badge.prv{color:var(--warn);border-color:#4a3f27}
+
+.page{max-width:860px;margin:0 auto;padding:24px 18px 60px}
+.dhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:10px}
+.dhead .d{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.dhead .back{margin-left:auto;font-size:12px}
+.footer{color:var(--muted);font-size:12px;margin-top:48px;border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:560px){.page{padding:16px 13px 48px}}
+</style></head><body>
+<div class="page">
+<div class="dhead">
+  <div class="d">2026-12-14</div>
+  <div><span class="lab lab-ok">確認済 28</span><span class="lab lab-warn">要検証 3</span><span class="lab lab-no">棄却 1</span></div>
+  <div class="back"><a href="../index.html#2026-12">← 一覧へ戻る</a></div>
+</div>
+<article>
+<!--CONTENT:BEGIN--><h1>デイリーブリーフ 2026-12-14</h1>
+<blockquote>2AI(codex/claude)突き合わせ + Claude審判。確度ラベルを必ず確認すること。</blockquote>
+<blockquote>一時停止中の系統: agy(意図的に無効。障害ではない)</blockquote>
+<blockquote><strong>パイプラインの無音検知</strong><br><br>判定は state/heartbeat/ の記録(一次情報)による。コミット時刻ではない。<br>他ホスト分は pull で届く記録なので、同期が止まると見かけ上の無音になる。同期: 同期OK(最終pull 12/14 07:00)</blockquote>
+<h1>審判結果: Claude/Anthropic の直近の動き（2026-12-07〜12-14）</h1>
+<p><strong>判定の前提</strong></p>
+<ul><li>収集元は codex と Claude の2系統だけです。両者の一致だけに頼らず、主要項目は一次情報の原文と照合しました。</li><li>二次記事の [要検証] は、「記事にそう書いてあることは確認したが、効果は第三者が再現していない」という意味です。</li><li>既存知見はタイトルだけで照合し、本文は読んでいません。</li><li>全体を [棄却] とした項目はありません。部分的な訂正は第6節にまとめました。</li></ul>
+<h2>⚠ 本日期限</h2>
+<h3>単体版 Claude Design が 12/14 で終了</h3>
+<p><strong>[確認済]</strong>（両AI一致、公式と整合）</p>
+<ul><li>プロジェクトは Claude へ移すか ZIP で保存します。チャットとコメントはどちらでも残らず、残置データは終了後に時期未定で削除されます。</li><li>終了後は MCP、<code>/design-login</code>、<code>/design-sync</code> から旧プロジェクトを読み書きできません。<code>/design</code> での新規作成には影響しません。</li><li><code>/design-sync</code> の発行先を Claude にするには v2.1.329 以降が必要です。</li><li>移行したプロジェクトの CLAUDE.md は自動適用されません。</li><li>実際に閉鎖されたかどうかは確認できていません。</li><li>出典: <a href="https://support.claude.com/en/articles/17440474-move-from-standalone-claude-design-to-claude" rel="noopener">移行ガイド</a></li></ul>
+<h2>1. Claude Code（最重視）</h2>
+<p>出典は、記載がない限り<a href="https://code.claude.com/docs/en/changelog" rel="noopener">公式 changelog</a> です。いずれも原文で確認しました。</p>
+<h3><code>claude -p</code> がプロンプト構築失敗時に終了コード 1 を返す（v2.1.346、12/11）</h3>
+<p><strong>[確認済]</strong>（両AI一致）</p>
+<ul><li>対象は text / JSON 出力です。skill やカスタムコマンドがプロンプトを組み立てられない場合、従来の 0 ではなく 1 を返します。</li></ul>
+<h3>auto mode が skill・コマンド・エージェントの hook による承認を無視（v2.1.345、12/10）</h3>
+<p><strong>[確認済]</strong>（両AI一致）</p>
+<ul><li>settings と plugin の hook は、引き続き承認できます。</li></ul>
+<h3>コンテキスト関連の修正（v2.1.346）</h3>
+<p><strong>[確認済]</strong>（5万文字の退避と CLAUDE.md の修正は両AI一致、<code>context: fork</code> は codex のみ）</p>
+<ul><li>バックグラウンド MCP ツールの5万文字超の結果を、ファイルに保存します。</li><li>大きな CLAUDE.md の変更後に「Prompt is too long」で失敗する不具合を修正しました。</li><li><code>context: fork</code> の skill が、<code>maxTurns</code> 到達時にも成功とだけ報告する不具合を修正しました。</li></ul>
+<h3>compact の高速化とメモリ修正（v2.1.341、12/9）</h3>
+<p><strong>[確認済]</strong>（高速化は両AI一致、メモリと圧縮失敗の修正は codex のみ）</p>
+<ul><li>下書きなしで要約を直接書きます。</li><li>大きなファイルの反復編集によるメモリ増大と、大きな画像が多い会話での圧縮失敗も修正しました。</li></ul>
+<h3>plan mode の Explore/Plan エージェントは Claude が使用を判断（v2.1.345）</h3>
+<p><strong>[確認済]</strong>（両AI一致）</p>
+<ul><li>plan mode の提案も、進め方が不明確な場合だけになりました。</li></ul>
+<h3>起動と並列サブエージェントの待ち時間改善（v2.1.345）</h3>
+<p><strong>[確認済]</strong>（codex のみ）</p>
+<ul><li>入力欄の表示が最大2秒早くなりました。</li><li><code>git status</code> が遅いリポジトリで、並列サブエージェントの Bash が待たされる問題を修正しました。</li></ul>
+<h3>accept edits モードで <code>mv</code> を毎回確認（v2.1.340、12/8）</h3>
+<p><strong>[確認済]</strong>（Claude のみ）</p>
+<ul><li>このモードのヘッドレス・バックグラウンド・予約実行では、<code>Bash(mv *)</code> などの allow ルールが必要になりました。</li></ul>
+<h3>サンドボックス内から保存済み認証情報を既定で読めない（v2.1.341）</h3>
+<p><strong>[確認済]</strong>（Claude のみ）</p>
+<ul><li>対象は SSH やクラウドなどのログイン情報です。<code>sandbox.filesystem.allowRead</code> で個別に許可できます。</li><li>Desktop では、一部の条件を除いてこの制限が一時停止中です。</li></ul>
+<h3>その他の変更（v2.1.339〜345）</h3>
+<p><strong>[確認済]</strong>（Claude のみ）</p>
+<ul><li><strong>v2.1.345</strong>:</li><li>ツール・権限・Stop の各 hook に、<code>model</code> とコンテキストウィンドウのサイズが渡ります。</li><li><code>/workflows</code> で <code>p</code> を押すと、失敗または停止した workflow を再開できます。</li><li><code>/release-notes</code> は <code>/changelog</code> に改名されました。</li><li><strong>v2.1.340</strong>:</li><li>管理設定に <code>lockedEffortLevel</code> が加わりました。</li><li>frontmatter が 64KB を超える project / plugin の skill などは読み込まれません。</li><li><strong>v2.1.339</strong>:</li><li>サブエージェントが、指示なしに割高なモデルを選びにくくなりました。</li><li><code>/btw</code> 後の再課金を修正しました。</li></ul>
+<h3>1M モデルの自動 compact は約400K設定、実際は約367Kで動作</h3>
+<p><strong>[確認済]</strong>（Claude のみ。出典は二次だったが公式で確認）</p>
+<ul><li>v2.1.334 以降の既定で、<code>/autocompact 1M</code> で戻せます。</li><li>Desktop とクラウドの予約タスクは例外で、1M のままです。</li><li>出典: <a href="https://code.claude.com/docs/en/model-config" rel="noopener">model-config</a></li></ul>
+<h3>compact 後に残るもの</h3>
+<p><strong>[確認済]</strong>（codex のみ）</p>
+<ul><li>ルートの CLAUDE.md は再読込され、呼び出した skill の本文は上限付きで復元されます。過去の hook 出力は要約されます。</li><li><code>compact</code> に一致する SessionStart hook で、必要な情報を再注入できます。</li><li>出典: <a href="https://code.claude.com/docs/en/context-window" rel="noopener">context-window</a></li></ul>
+<h3>VS Code 拡張の新デザイン（12/7）</h3>
+<p><strong>[確認済]</strong>（Claude のみ）</p>
+<ul><li>v2.1.339 以降を新規に入れた場合は既定でオンです。既存環境では自動で切り替わりません。</li><li>出典: <a href="https://claude.com/changelog/vs-code-new-look" rel="noopener">公式</a></li></ul>
+<h3>【審判が追加】両AIが拾わなかった、自動実行に関わる変更</h3>
+<p><strong>[確認済]</strong>（changelog 原文で確認）</p>
+<ul><li><strong>v2.1.346</strong>:</li><li><code>claude -p</code> などで、10分を超える <code>timeout</code> のコマンドが早く打ち切られる不具合を修正しました。</li><li><code>PreToolUse</code> / <code>PermissionRequest</code> hook が実行するスクリプトへの編集を、auto mode が検査します。</li><li><strong>v2.1.345</strong>: <code>sandbox.autoAllowBashIfSandboxed</code> があっても、auto mode はサンドボックス内の Bash を通常どおり検査します。</li><li><strong>v2.1.341</strong>: <code>claude -p</code> は、別アカウントや別 API キーのセッションを継続する前に停止します（段階展開中）。</li></ul>
+<h2>2. Cowork</h2>
+<h3>Dispatch が廃止（12/11）</h3>
+<p><strong>[確認済]</strong>（両AI一致）</p>
+<ul><li>メッセージ送信と、Dispatch で作った予約タスクが停止しました。データは自動移行されません。</li><li>Settings &gt; Desktop app からの保存は、告知の表示から少なくとも30日間可能です。代替はクラウド版 Cowork です。</li><li>出典: <a href="https://claude.com/changelog/dispatch-is-now-retired" rel="noopener">公式</a></li></ul>
+<h3>第三者クラウド向け利用タグがベータ（12/8）</h3>
+<p><strong>[確認済]</strong>（両AI一致）</p>
+<ul><li>管理者が、Cowork のプロジェクトタグ別に使用量を確認できます。</li><li>出典: <a href="https://claude.com/changelog/usage-tags-desktop-third-party-clouds-beta" rel="noopener">公式</a></li></ul>
+<h3>Security Center が一般提供（12/9）</h3>
+<p><strong>[確認済]</strong>（両AI一致）</p>
+<ul><li>Enterprise の Owner と指名されたメンバーが、チャット・Cowork・Claude Code のセキュリティ設定を確認できます。</li><li>出典: <a href="https://claude.com/changelog/security-center-is-generally-available" rel="noopener">公式</a></li></ul>
+<h2>3. Claude 本体・Platform・Anthropic</h2>
+<table><thead><tr><th>見出し</th><th>確度</th><th>要約</th><th>出典</th></tr></thead><tbody><tr><td>Claude Duet が研究プレビュー終了（12/10）</td><td>[確認済] 両AI一致</td><td>Pro/Max/Ultra/Team 向け。利用枠は Claude、Claude Code と共通。EEA・英国・スイスは未提供。</td><td><a href="https://claude.com/resources/articles/claude-duet-waitlist-lifted" rel="noopener">公式</a></td></tr><tr><td>Async tools が一般提供（12/9）</td><td>[確認済] 両AI一致</td><td>ツールの実行中も Claude が別作業を進められる。Messages API で GA、対象は Opus 4.8 以降。</td><td><a href="https://claude.com/resources/articles/async-tools" rel="noopener">公式</a></td></tr><tr><td>Artifacts の Explore がベータ（12/9）</td><td>[確認済] 両AI一致</td><td>同僚が共有した artifact を探して利用できる。</td><td><a href="https://claude.com/resources/articles/explore-artifacts" rel="noopener">公式</a></td></tr><tr><td>別メール宛の artifact 招待に対応（12/10）</td><td>[確認済] codex のみ</td><td>既存アカウントのまま招待を受けられる。</td><td><a href="https://claude.com/changelog" rel="noopener">公式</a></td></tr><tr><td>Claude Tag in Slack が一般提供（12/8）</td><td>[確認済] 両AI一致</td><td>Team / Enterprise 向け。</td><td><a href="https://claude.com/resources/articles/claude-tag-generally-available-in-slack" rel="noopener">公式</a></td></tr><tr><td>暗号解読に関する規約と安全対策（12/8）</td><td>[確認済] 両AI一致</td><td>対象は Opus 5.5、Fable 5.2、Mythos 5.2。通常の暗号実装やバグ修正は引き続き可能。</td><td><a href="https://claude.com/changelog/cyber-safeguards-cryptanalysis" rel="noopener">公式</a></td></tr><tr><td>リスク評価の更新（12/10）</td><td>[確認済] codex のみ</td><td>アライメントのリスクは「very low」から「low」へ、AI 研究開発の自動化リスクは「low」から「uncertain」へ引き上げ。</td><td><a href="https://www.anthropic.com/news/risk-report-updates" rel="noopener">公式</a></td></tr><tr><td>Team 向け Projects の既定オンは 12/17 から</td><td>[確認済] Claude のみ</td><td>Claude は未確認扱いだったが、公式ヘルプで日付を確認。12/9 から変わった経緯は未確認。</td><td><a href="https://support.claude.com/en/articles/18672918" rel="noopener">公式ヘルプ</a></td></tr></tbody></table>
+<h2>4. 運用に効く知見</h2>
+<h3>公式・公的機関</h3>
+<p><strong>「Unhobbling agent harnesses」（12/8）</strong> <strong>[確認済]</strong>（Claude のみ）</p>
+<ul><li>1件あたりのコストは、再確認の強制で約23%、全ツール呼び出しのレビューで約89%、委譲の義務化で約55%増えました。前の2つは精度が上がっていません。</li><li>小規模なデモ用ベンチマークの値です。強調語より <code>effort</code> での調整を勧めています。</li><li>出典: <a href="https://claude.dev/blog/unhobbling-agent-harnesses/" rel="noopener">公式</a></li></ul>
+<p><strong>Anthropic 社内のコードレビュー（12/8）</strong> <strong>[確認済]</strong>（Claude のみ、訂正あり）</p>
+<ul><li>変更1,000件あたりの revert は、6月の4.9から10月の1.6に減りました。高リスクの変更には人間2名が関与します。</li><li>出典: <a href="https://claude.dev/blog/our-prs-doubled-every-45-days/" rel="noopener">公式</a></li></ul>
+<p><strong>AISI のサイバー能力評価（12/8）</strong> <strong>[確認済]</strong>（codex のみ）</p>
+<ul><li>Kimi K3.1 Pro と Claude Mythos 5 が同程度で、最難関の環境は両者とも未完遂でした。</li><li>Mythos 5 は安全策を無効化した状態での評価です。通常の開発性能の比較ではありません。</li><li>出典: <a href="https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges" rel="noopener">AISI</a></li></ul>
+<h3>個人・企業の報告（すべて [要検証]、片方のAIのみ）</h3>
+<table><thead><tr><th>見出し</th><th>要約</th><th>収集元・出典</th></tr></thead><tbody><tr><td>skill 52本の見直し</td><td>実装手順の skill を外すと、時間と費用が約3分の1になったという報告。ただし実チケットでの試行は各条件約2回。</td><td>Claude / <a href="https://zenn.dev/flinters_blog/articles/9a48d9514ba162" rel="noopener">Zenn</a></td></tr><tr><td>compact 後の復元を実測</td><td>CLAUDE.md は15回中14回、skill は29件中6件を復元。自動 compact では14回すべて復元し、欠けたのは手動の1回。1セッションのみの記録。</td><td>codex / <a href="https://qiita.com/parsetree/items/1096d1b9cff16e8486f8" rel="noopener">Qiita</a></td></tr><tr><td>skill の <code>model</code> 指定とキャッシュ</td><td>モデルが切り替わるとキャッシュの書き直しが起きるため、指定を外した事例。効果の計測はない。使う skill を一本化し、CLAUDE.md に明記する運用も紹介。</td><td>codex / <a href="https://qiita.com/shintsu/items/25875f49b26b2ac159a2" rel="noopener">Qiita</a></td></tr><tr><td>skill の発火と <code>/rewind</code> の範囲</td><td>依頼9件すべてで意図した skill が発火。Bash 経由の変更は <code>/rewind</code> で戻らなかった。</td><td>Claude / <a href="https://qiita.com/atom00/items/ae7a0481a4d3b51a9a67" rel="noopener">Qiita</a></td></tr><tr><td>compact の適時</td><td>作業中は約150〜260K未満での compact を避ける提案。著者1人のログによるモデル試算。</td><td>Claude / <a href="https://github.com/max-sixty/sparkjoy/blob/main/docs/when-to-compact.md" rel="noopener">GitHub</a></td></tr><tr><td>4か月のテレメトリ</td><td>1プロンプトあたり約2.95Mから約1.31Mトークンに減少。作業内容の構成も変わっており、回答品質は未測定。</td><td>Claude / <a href="https://bronto.io/blog/why-it-took-four-months-of-telemetry-to-fix-my-claude-code-setup" rel="noopener">Bronto</a></td></tr><tr><td>離席中の自動 compact</td><td>キャッシュ書き込みの中央値が142Kから73Kに減少。約半数は不要な compact だった。</td><td>Claude / <a href="https://zenn.dev/flinters_blog/articles/cfd7b08c2a43c1" rel="noopener">Zenn</a></td></tr><tr><td>hooks での引き継ぎメモ</td><td>PreCompact、SessionEnd、Stop で書き出す。Haiku への変更で費用が約20分の1になったという報告。</td><td>Claude / <a href="https://zenn.dev/flinters_blog/articles/a40fbce785fb1b" rel="noopener">Zenn</a></td></tr><tr><td><code>/code-review</code> の試用</td><td>約150行の変更で10件の指摘があり、8件が妥当。1例のみ。</td><td>Claude / <a href="https://zenn.dev/whshido/articles/claude-code-code-review-try" rel="noopener">Zenn</a></td></tr><tr><td>grep と専用検索ツール</td><td>grep だけで45件中44件を発見。1リポジトリ、15問での検証。</td><td>Claude / <a href="https://github.com/vkuprin/grep-vs-serena-vs-semble" rel="noopener">GitHub</a></td></tr><tr><td>Amazon Ergo との比較</td><td>Sonnet 5.5 は適合率83.5%、1PRあたり $0.542。対象は30PRで、判定役は Opus 5.5。</td><td>Claude / <a href="https://kodus.io/en/amazon-ergo-vs-claude/" rel="noopener">Kodus</a></td></tr><tr><td>会話以外のコンテキスト</td><td><code>/context</code> で内訳を確認する入門解説。</td><td>codex / <a href="https://note.com/jazzy_shrew6637/n/n521057aa979e" rel="noopener">note</a></td></tr><tr><td>動画用 skills の使い分け</td><td>発言内容なら文字起こし、画面の確認ならフレーム抽出を選ぶという整理。</td><td>codex / <a href="https://zenn.dev/seedance2/articles/e5ca8859d7d7f3" rel="noopener">Zenn</a></td></tr></tbody></table>
+<h2>5. 未確認の報告（すべて [要検証]）</h2>
+<ul><li><strong>並列エージェントで利用上限の減りが速い</strong>（Claude のみ）: issue は実在し、Open のままです。同様の報告が1件ありますが、Anthropic の回答は見当たらず、原因は不明です。<a href="https://github.com/anthropics/claude-code/issues/116200" rel="noopener">#116200</a></li><li><strong>サブスクリプションではサブエージェントが起動しにくい</strong>（Claude のみ）: 投稿者自身が、計測のない体感だと述べています。<a href="https://news.ycombinator.com/item?id=50844369" rel="noopener">HN</a></li><li><strong>Reddit での品質低下の体感報告</strong>（codex のみ）: Reddit にアクセスできず、スレッドの内容は一次確認できませんでした。報告が存在しないという意味ではありません。<a href="https://www.reddit.com/r/ClaudeAI/comments/1yfssvg/performance_and_bugs_discussion_hub_updated_on_8/" rel="noopener">スレッド</a></li></ul>
+<h2>6. 収集内容への訂正</h2>
+<ul><li><strong>社内レビューの人数</strong>: Claude は「低リスクは人間1名が確認」としましたが、不正確です。原文では、約3分の1の変更が人間のレビューなしで入っています。</li><li><strong>Kodus の比較</strong>: Claude は Sonnet 5.5 を「最良」としましたが、記事は総合的な勝者を示していません。最良だったのは適合率と、バグ1件あたりの費用です。</li></ul>
+<h2>今日の注目</h2>
+<ol><li><strong>定期実行の <code>claude -p</code> を v2.1.340〜346 の変更と照合する</strong></li></ol>
+<ul><li>終了コードが 1 に変わるため、従来は成功扱いだった失敗がジョブの失敗として現れる可能性があります。</li><li>accept edits での <code>mv</code> の確認と、別アカウントのセッション継続時の停止も、無人実行を止め得ます。</li><li>まず、終了コードの扱い、<code>mv</code> の使用箇所、<code>--resume</code> / <code>--continue</code> の有無を確認するのがよいと思います。</li></ul>
+<ol><li><strong>auto mode の承認経路を棚卸しする</strong></li></ol>
+<ul><li>skill・コマンド・エージェントの hook による承認と、<code>sandbox.autoAllowBashIfSandboxed</code> による自動承認が、どちらも auto mode では効かなくなりました。</li><li>これらに頼っている箇所があれば、settings 側の hook か allow ルールへ移す必要があります。</li></ul>
+<ol><li><strong><code>/doctor prompt-audit</code> で CLAUDE.md と skills を点検する</strong></li></ol>
+<ul><li>過剰な指示がコストだけを増やす例を、公式が数値で示しています。</li><li>効果の値はデモ環境のものなので、変更の前後で費用と結果を自分の環境で比べてください。</li></ul><!--CONTENT:END-->
+</article>
+<div class="footer">claude-config archive · 公開ログ</div>
+</div></body></html>

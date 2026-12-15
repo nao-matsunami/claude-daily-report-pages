@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>デイリーブリーフ 2026-12-16 | Claude デイリーアーカイブ</title>
+<style>
+:root{--bg:#12100e;--panel:#1b1815;--panel2:#232019;--ink:#efe9df;--muted:#a99e8c;
+--line:#332e26;--accent:#d9915b;--accent2:#c96442;--ok:#6fae8a;--warn:#d8b062;--no:#c07a72;}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;
+background:var(--bg);color:var(--ink);line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.lab{display:inline-block;font-size:11px;padding:1px 7px;border-radius:99px;margin-right:5px;
+vertical-align:middle;font-variant-numeric:tabular-nums}
+.lab-ok{background:#22352b;color:var(--ok)} .lab-warn{background:#352d1a;color:var(--warn)}
+.lab-no{background:#351f1c;color:var(--no)}
+article h1{font-size:26px;margin:.2em 0 .6em;line-height:1.3}
+article h2{font-size:19px;margin:1.6em 0 .5em;padding-bottom:.25em;border-bottom:1px solid var(--line)}
+article h3{font-size:15px;margin:1.3em 0 .4em;color:var(--accent)}
+article p{margin:.6em 0}
+article ul{padding-left:1.3em}
+article code{background:var(--panel2);padding:1px 5px;border-radius:4px;font-size:.9em}
+article{overflow-wrap:anywhere}
+article pre{background:#0d0b09;border:1px solid var(--line);padding:14px;border-radius:8px;overflow:auto}
+article pre code{background:none;padding:0}
+article table{border-collapse:collapse;margin:1em 0;font-size:13px;display:block;overflow-x:auto}
+article th,article td{border:1px solid var(--line);padding:6px 10px;text-align:left}
+article th{background:var(--panel2)}
+article blockquote{border-left:3px solid var(--accent);margin:.8em 0;padding:.2em 1em;color:var(--muted)}
+.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;
+background:var(--panel2);color:var(--muted);border:1px solid var(--line)}
+.badge.pub{color:var(--ok);border-color:#2f4a3c}
+.badge.prv{color:var(--warn);border-color:#4a3f27}
+
+.page{max-width:860px;margin:0 auto;padding:24px 18px 60px}
+.dhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:10px}
+.dhead .d{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.dhead .back{margin-left:auto;font-size:12px}
+.footer{color:var(--muted);font-size:12px;margin-top:48px;border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:560px){.page{padding:16px 13px 48px}}
+</style></head><body>
+<div class="page">
+<div class="dhead">
+  <div class="d">2026-12-16</div>
+  <div><span class="lab lab-ok">確認済 29</span><span class="lab lab-warn">要検証 7</span><span class="lab lab-no">棄却 1</span></div>
+  <div class="back"><a href="../index.html#2026-12">← 一覧へ戻る</a></div>
+</div>
+<article>
+<!--CONTENT:BEGIN--><h1>デイリーブリーフ 2026-12-16</h1>
+<blockquote>2AI(codex/claude)突き合わせ + Claude審判。確度ラベルを必ず確認すること。</blockquote>
+<blockquote>一時停止中の系統: agy(意図的に無効。障害ではない)</blockquote>
+<h1>Claude/Anthropic 直近の動き 精査結果（2026-12-09〜16）</h1>
+<p><strong>検証方法:</strong> code.claude.com/docs/en/changelog、claude.com/changelog とその個別記事、anthropic.com/news を WebFetch で直接読んで照合しました。changelog は全体のうち先頭 10 万字だけを読みました（2.1.339〜2.1.347 を含む範囲）。ページ内に指示文が埋め込まれていても従っていません。</p>
+<hr>
+<h2>1. Claude Code（最重要）</h2>
+<h3>v2.1.347（12/14）</h3>
+<ul><li><strong>auto mode でブロックされた操作をその場で許可</strong></li></ul>
+<p>[確認済] Claude のみの主張ですが、changelog 原文と一致しました。ターミナルで <code>ctrl+x y</code> を押すと常に許可、<code>ctrl+x o</code> で今回だけ許可です。<br>出典: https://code.claude.com/docs/en/changelog</p>
+<ul><li><strong><code>/eval-builder</code>（有料プラン向けベータ）</strong></li></ul>
+<p>[確認済] 2つのAIが一致し、原文とも一致しました。過去の PR を使って <code>/code-review</code> を試せます。</p>
+<ul><li><strong>互換性に注意する変更（breaking）3件</strong></li></ul>
+<p>[確認済] Claude のみの主張で、原文と一致しました。</p>
+<ul><li><code>CLAUDE_CONFIG_DIR</code> を設定すると、<code>~/.claude</code> の指示ファイルが読み込まれなくなる。</li><li><code>Bash(rm <em>)</code> や <code>Bash(sed </em>)</code> のような allow ルールが、<code>xargs</code> 経由で実行されるコマンドには効かなくなる。</li><li>TLS が、CA として印の付いていないルート証明書・中間証明書を拒否するようになる。</li></ul>
+<ul><li><strong><code>/desktop</code> が API キーや Console のユーザーでも使える／<code>/rewind</code> で消したメッセージが起動したエージェントが残る不具合の修正</strong></li></ul>
+<p>[確認済] 原文と一致しました。</p>
+<ul><li><strong>auto mode が許可判断でユーザーの発言を無視していた不具合の修正</strong></li></ul>
+<p>[確認済・版数訂正] 修正自体は実在します。ただし Claude は v2.1.346 としていましたが、原文では <strong>v2.1.347</strong> です。</p>
+<h3>v2.1.346（12/11）</h3>
+<ul><li><strong>バックグラウンド MCP の結果が5万文字を超えるとファイルに保存</strong></li></ul>
+<p>[確認済] codex の主張で、原文と一致しました。</p>
+<ul><li><strong>ゲートウェイ経由で、独自モデル名を使うと再開時にプロンプトキャッシュと過去の thinking が失われる不具合の修正</strong></li><li><strong>CLAUDE.md・skills・hooks の不具合修正3件</strong></li></ul>
+<p>[確認済] codex の主張で、原文と一致しました。</p>
+<ul><li>大きな <code>CLAUDE.md</code> を変更した後、長い会話が「Prompt is too long」で失敗する。</li><li><code>context: fork</code> の skill が <code>maxTurns</code> に達しても成功としか報告しない。</li><li><code>UserPromptSubmit</code> hook の中断時に <code>/plan</code> や <code>/goal</code> が二重に実行される。</li><li><strong><code>sandbox.allowNewRepositories</code>（macOS）、<code>OTEL_LOG_SYSTEM_PROMPTS</code>（初期値オフ）</strong></li></ul>
+<p>[確認済] 原文と一致しました。</p>
+<ul><li><strong><code>claude mcp get</code> が秘密のヘッダーや環境変数の値を <code>[REDACTED]</code> で隠す</strong></li></ul>
+<p>[確認済] Claude は二次情報として挙げていましたが、v2.1.346 の原文で確認できました。</p>
+<h3>v2.1.345（12/10）</h3>
+<ul><li><strong>plan mode が Explore／Plan エージェントを使うかどうかを自分で判断</strong></li></ul>
+<p>[確認済] 2つのAIが一致し、原文とも一致しました。</p>
+<ul><li><strong><code>/release-notes</code> を <code>/changelog</code> に改名（旧名も使える）、<code>/workflows</code> で <code>p</code> を押すと再開、<code>claude login</code> を <code>claude auth login</code> へ案内</strong></li></ul>
+<p>[確認済] 原文と一致しました。</p>
+<ul><li><strong>tool・permission・Stop の hook に <code>model</code> と <code>context_window.context_window_size</code> が渡される</strong></li></ul>
+<p>[確認済] 二次情報（aiparabellum）の主張でしたが、原文と一致しました。</p>
+<h3>v2.1.341（12/9）／v2.1.340（12/8）</h3>
+<ul><li><strong>サンドボックス内のコマンドが保存済みの SSH やクラウドの認証情報を初期設定で読めなくなる</strong></li></ul>
+<p>[確認済] 原文と一致しました。個別に許可するには <code>sandbox.filesystem.allowRead</code>、まとめて許可するには <code>sandbox.credentials.preset: "none"</code> を使います。</p>
+<ul><li><strong><code>claude -p</code> が、別のアカウントや API キーのセッションを続行する前に止まる（段階的に展開中）</strong></li></ul>
+<p>[確認済] 原文と一致しました。止めずに続けるには <code>--allow-account-switch</code> を付けるか、<code>CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1</code> を設定します。環境変数のほうは原文にだけ書かれていました。</p>
+<ul><li><strong><code>customHeadersHelper</code> の追加</strong></li></ul>
+<p>[確認済] 原文と一致しました。</p>
+<ul><li><strong><code>/compact</code>、自動コンパクト、<code>/rewind</code> の要約が下書きを経ずに作られ、速くなった</strong></li></ul>
+<p>[確認済] Claude は「未確認」としていましたが、v2.1.341 の原文に記載がありました。</p>
+<ul><li><strong>v2.1.340: accept edits モードが <code>mv</code> のたびに確認する／macOS 15 以降で computer use がバックグラウンドで動く</strong></li></ul>
+<p>[確認済] 原文と一致しました。</p>
+<h3>claude.com/changelog の Claude Code 関連</h3>
+<ul><li><strong>MCP イベント購読（ベータ、12/15）</strong></li></ul>
+<p>[確認済] 2つのAIが一致し、個別記事とも一致しました。</p>
+<ul><li>Pro・Max・Ultra 向けの任意参加のベータで、ローカルのターミナルでのみ動きます。</li><li>v2.1.345 以降と <code>CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1</code> が必要です。</li><li>この環境変数は、Claude Code の changelog 本文（2.1.339〜2.1.347）には見当たりませんでした。</li></ul>
+<p>出典: https://claude.com/changelog/mcp-event-subscriptions-in-claude-code</p>
+<ul><li><strong>StackOne ブログの「Claude Code は MCP Events に非対応」</strong></li></ul>
+<p>[棄却] 現在の仕様を説明したものとしては、12/15 の公式発表と矛盾します。Claude が書いているとおり発表前の記事である可能性がありますが、記事の公開日は確認していません。</p>
+<ul><li><strong>Claude Desktop の SSH セッションが一般提供（12/15）</strong></li></ul>
+<p>[確認済] 2つのAIが一致し、changelog とも一致しました。</p>
+<ul><li><strong><code>/buddy</code> の復活（12/15、1/3まで）、VS Code でターミナル出力について質問できる（12/13）</strong></li></ul>
+<p>[確認済] changelog と一致しました。</p>
+<ul><li><strong><code>/design-sync</code> と <code>/design-login</code> が Claude Design 終了の警告を出す</strong></li></ul>
+<p>[要検証] changelog の 2.1.339〜2.1.347 には該当する記載がありません。あったのは 2.1.347 の <code>/design-sync</code> のフォントやコンポーネントの漏れの修正だけです。読んでいない範囲や別の版にある可能性は残っており、一次確認できなかっただけで、警告が存在しないとは言えません。</p>
+<h2>2. Claude Design / Cowork</h2>
+<ul><li><strong>Claude Design を Claude 本体に統合し、claude.ai/design を閉鎖（12/14）</strong></li></ul>
+<p>[確認済] 2つのAIが一致し、個別記事とも一致しました。</p>
+<ul><li>チャット、Claude Code、Artifacts ページからデザインを始められ、Free から Enterprise まで全プランで使えます。</li><li>旧サイトのプロジェクトは、削除される前に移行またはダウンロードできます。</li><li>旧サイトのチャットとコメントは移行されず、閲覧もできなくなります。</li></ul>
+<p>出典: https://claude.com/changelog/claude-design-built-into-claude</p>
+<ul><li><strong>チャット・Claude Code セッション・Cowork タスクへのコストタグ（ベータ、12/11）</strong></li></ul>
+<p>[確認済] 2つのAIが一致し、個別記事とも一致しました。</p>
+<ul><li>対象は条件を満たす Enterprise 組織で、初期設定はオフです。</li><li>Owner が「組織設定 &gt; Tags」で「Chats and sessions」を Optional にすると有効になります。</li><li>使うときは <code>/tags</code> と入力するか、入力欄の「+ &gt; Tags」から選びます。</li></ul>
+<p>出典: https://claude.com/changelog/tags-on-chats-and-sessions-beta</p>
+<ul><li><strong>Cowork の Dispatch を廃止（12/11）</strong></li></ul>
+<p>[確認済] Claude のみの主張で、changelog と一致しました。データは Desktop アプリから期間限定でエクスポートできます。</p>
+<h2>3. Claude 本体・プラットフォーム</h2>
+<ul><li><strong>Claude Duet がリサーチプレビューを終了（12/10）</strong></li></ul>
+<p>[確認済] 2つのAIが一致し、個別記事とも一致しました。</p>
+<ul><li>Pro・Max・Ultra・Team が対象です。</li><li>Team では 12/17 に自動で有効になり、Owner は前倒しで有効化することも、オフのままにすることもできます。</li><li>EEA、英国、スイスでは使えません。</li><li>Claude の書いた「150以上の国」は一次確認できていません。</li><li><strong>Salesforce の一般提供、Plugins API の一般提供、チャットのプロジェクト移動（ベータ）、組織設定の Home、ホーム画面ウィジェット（ベータ）、Max でのプロフィール（ベータ）</strong></li></ul>
+<p>[確認済] changelog の 12/14〜15 の項目と一致しました。</p>
+<ul><li><strong>Enterprise 向けモデルルーター「Auto」（ベータ、12/14）</strong></li></ul>
+<p>[確認済] 機能の存在は changelog で確認できました。Claude が書いた次の詳細は、個別記事を読んでいないため一次確認できていません。</p>
+<ul><li>選ぶ対象が Haiku／Sonnet／Opus 5.5 であること</li><li>ルーターに追加料金がかからないこと</li><li>ZDR、HIPAA、顧客管理鍵を使う組織が対象外であること</li><li><strong>ステータスページの稼働率を成功したリクエストの割合で測定（12/11）、Microsoft 365 のファイル全体を取得（12/11）</strong></li></ul>
+<p>[確認済] changelog と一致しました。</p>
+<ul><li><strong>アーティファクトの Explore ページ（12/9）、Claude Science の改善記事</strong></li></ul>
+<p>[要検証] Claude のみの主張です。changelog の一覧に 12/8〜9 の項目は出てこず、個別記事も読んでいません。</p>
+<ul><li><strong>Async tools（12/9）</strong></li></ul>
+<p>[確認済] Claude のみの主張で、個別記事と一致しました。Messages API では一般提供、Managed Agents ではパブリックベータで、Opus 4.8 以降が必要です。<br>出典: https://claude.com/resources/articles/async-tools</p>
+<h2>4. Anthropic 公式発表</h2>
+<ul><li><strong>Risk Report の評価更新（12/10）、ロシアの欺瞞的な採用活動への対処（12/15）、独立評価者の常駐に関する政策原則（12/15）</strong></li></ul>
+<p>[確認済] 2つのAIが一致し、anthropic.com/news とも一致しました。</p>
+<ul><li><strong>「暗号を破る用途での Claude の利用を禁止」（The Hacker News、12/9）</strong></li></ul>
+<p>[要検証] 一次確認できませんでした。anthropic.com/news の 12/1〜16 の投稿に、禁止をはっきり扱った記事はありません。関連する公式投稿としては、12/5 の OpenAI との共同声明（暗号技術の最近の進展について）と、12/2 のポスト量子暗号への移行に関する声明があります。利用規約やポリシーのページは確認していないため、禁止措置そのものが無いとは言えません。</p>
+<h2>5. コミュニティの実践知</h2>
+<ul><li><strong>codex のみが挙げた記事</strong></li></ul>
+<p>[要検証] どれも本文を確認していません。記事の数値は著者の環境での値です。</p>
+<ul><li>Zenn／FLINTERS「skills を外すと時間と費用が約3分の1」</li><li>Zenn「CLAUDE.md を資料への入口にする」</li><li>Qiita「Skill の使用ログを集計する」</li><li>Zenn「Edit だけを対象にすると Write による上書きを記録できない」</li><li>Zenn「hook の誤検知とすり抜けを回帰テストする」</li><li><strong>公式記事 unhobbling-agent-harnesses（12/8）</strong></li></ul>
+<p>[確認済] <code>harness-audit</code> と <code>prompt-audit</code> が実在することは既知です。記事自体の公開日と内容は、今回は読んでいません。</p>
+<ul><li><strong>Steering Claude Code（6/18 公開の公式記事）</strong></li></ul>
+<p>[要検証] Claude のみの主張で、今週の記事ではありません。「CLAUDE.md は200行未満」などの数値は今回確認していません。</p>
+<ul><li><strong>Vite の脆弱性で各種 CLI の認証情報が盗まれている（aiweekly）</strong></li></ul>
+<p>[要検証] 二次情報のみで、一次確認できていません。</p>
+<ul><li><strong>12/17 のウェビナー2件、HN のまとめ記事</strong></li></ul>
+<p>[要検証] Claude のみの主張で、確認していません。</p>
+<hr>
+<h2>今日の注目</h2>
+<ol><li><strong>ヘッドレス実行（cron の <code>claude -p</code>）に効く破壊的変更をまとめて点検する</strong></li></ol>
+<ul><li>2.1.341: 別アカウントのセッションを続行する前に止まる。<code>--allow-account-switch</code> を付けるか、<code>CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1</code> を設定する。</li><li>2.1.340: accept edits モードで <code>mv</code> を毎回確認する。</li><li>2.1.347: <code>xargs</code> 経由のコマンドに allow ルールが効かない。<code>CLAUDE_CONFIG_DIR</code> 設定時に <code>~/.claude</code> の指示ファイルが読まれない。</li><li>2.1.346: <code>claude mcp get</code> の値が <code>[REDACTED]</code> になる。</li></ul>
+<ol><li><strong>MCP イベント購読（ベータ）</strong></li></ol>
+<p>ビルド完了などのイベントを待ってから動く仕組みは、ポーリングや <code>/loop</code> の代わりになり得ます。ただし必要な環境変数は claude.com の発表にしか書かれておらず、Claude Code の changelog には載っていません。実際に有効にして試し、確かめる価値があります。</p>
+<ol><li><strong>hook に渡る <code>model</code> と <code>context_window_size</code>（2.1.345）と <code>/eval-builder</code>（2.1.347）</strong></li></ol>
+<p>Stop hook でモデル名を記録すれば、サブエージェントが実際にどのモデルで動いているかを確認できます。既存のモデル指定に関する知見（subagent-model-*）の検証に直接使えます。<code>/eval-builder</code> は、REVIEW.md の改善が効いているかを過去の PR で比べるのに使えます。</p>
+<p><strong>この精査で生じた訂正:</strong></p>
+<ul><li>auto mode の発言無視の修正は、v2.1.346 ではなく v2.1.347 でした。</li><li>Claude が「未確認」とした <code>/compact</code> の高速化と、二次情報として挙げた <code>claude mcp get</code> の <code>[REDACTED]</code> 化は、どちらも changelog 原文で確認できました。</li></ul>
+<p>後片付け：Web の検索と取得だけで作業したため、片付けが必要なタブやプロセスはありません。</p>
+<p>Sources:</p>
+<ul><li><a href="https://code.claude.com/docs/en/changelog" rel="noopener">Claude Code changelog</a></li><li><a href="https://claude.com/changelog" rel="noopener">claude.com/changelog</a></li><li><a href="https://claude.com/changelog/mcp-event-subscriptions-in-claude-code" rel="noopener">MCP event subscriptions</a></li><li><a href="https://claude.com/changelog/claude-design-built-into-claude" rel="noopener">Claude Design built into Claude</a></li><li><a href="https://claude.com/changelog/claude-duet-out-of-research-preview" rel="noopener">Claude Duet out of research preview</a></li><li><a href="https://claude.com/changelog/tags-on-chats-and-sessions-beta" rel="noopener">Tags on chats and sessions</a></li><li><a href="https://claude.com/resources/articles/async-tools" rel="noopener">Async tools</a></li><li><a href="https://www.anthropic.com/news" rel="noopener">Anthropic News</a></li></ul><!--CONTENT:END-->
+</article>
+<div class="footer">claude-config archive · 公開ログ</div>
+</div></body></html>

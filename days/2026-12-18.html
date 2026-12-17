@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>デイリーブリーフ 2026-12-18 | Claude デイリーアーカイブ</title>
+<style>
+:root{--bg:#12100e;--panel:#1b1815;--panel2:#232019;--ink:#efe9df;--muted:#a99e8c;
+--line:#332e26;--accent:#d9915b;--accent2:#c96442;--ok:#6fae8a;--warn:#d8b062;--no:#c07a72;}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;
+background:var(--bg);color:var(--ink);line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.lab{display:inline-block;font-size:11px;padding:1px 7px;border-radius:99px;margin-right:5px;
+vertical-align:middle;font-variant-numeric:tabular-nums}
+.lab-ok{background:#22352b;color:var(--ok)} .lab-warn{background:#352d1a;color:var(--warn)}
+.lab-no{background:#351f1c;color:var(--no)}
+article h1{font-size:26px;margin:.2em 0 .6em;line-height:1.3}
+article h2{font-size:19px;margin:1.6em 0 .5em;padding-bottom:.25em;border-bottom:1px solid var(--line)}
+article h3{font-size:15px;margin:1.3em 0 .4em;color:var(--accent)}
+article p{margin:.6em 0}
+article ul{padding-left:1.3em}
+article code{background:var(--panel2);padding:1px 5px;border-radius:4px;font-size:.9em}
+article{overflow-wrap:anywhere}
+article pre{background:#0d0b09;border:1px solid var(--line);padding:14px;border-radius:8px;overflow:auto}
+article pre code{background:none;padding:0}
+article table{border-collapse:collapse;margin:1em 0;font-size:13px;display:block;overflow-x:auto}
+article th,article td{border:1px solid var(--line);padding:6px 10px;text-align:left}
+article th{background:var(--panel2)}
+article blockquote{border-left:3px solid var(--accent);margin:.8em 0;padding:.2em 1em;color:var(--muted)}
+.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;
+background:var(--panel2);color:var(--muted);border:1px solid var(--line)}
+.badge.pub{color:var(--ok);border-color:#2f4a3c}
+.badge.prv{color:var(--warn);border-color:#4a3f27}
+
+.page{max-width:860px;margin:0 auto;padding:24px 18px 60px}
+.dhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:10px}
+.dhead .d{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.dhead .back{margin-left:auto;font-size:12px}
+.footer{color:var(--muted);font-size:12px;margin-top:48px;border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:560px){.page{padding:16px 13px 48px}}
+</style></head><body>
+<div class="page">
+<div class="dhead">
+  <div class="d">2026-12-18</div>
+  <div><span class="lab lab-ok">確認済 38</span><span class="lab lab-warn">要検証 9</span></div>
+  <div class="back"><a href="../index.html#2026-12">← 一覧へ戻る</a></div>
+</div>
+<article>
+<!--CONTENT:BEGIN--><h1>デイリーブリーフ 2026-12-18</h1>
+<blockquote>2AI(codex/claude)突き合わせ + Claude審判。確度ラベルを必ず確認すること。</blockquote>
+<blockquote>一時停止中の系統: agy(意図的に無効。障害ではない)</blockquote>
+<h1>Claude / Anthropic の直近の動き 突き合わせ結果（2026-12-18）</h1>
+<p><strong>確認した一次情報</strong>：Claude Code changelog（code.claude.com）、GitHub Releases（v2.1.352）、claude.com/changelog（1〜2ページ目）、anthropic.com/news。<br><strong>確認していないもの</strong>：platform.claude.com のリリースノート、support.claude.com の Design 移行ガイド。</p>
+<p><strong>結論</strong>：両AIの主要項目は、ほぼすべて一次情報で裏付けが取れました。ただし<strong>版数の誤りが3件</strong>あり、両AIとも同じ誤りをしていたものが2件あります。</p>
+<hr>
+<h2>A. Claude Code</h2>
+<h3>A-1. <code>CLAUDE_CONFIG_DIR</code> の破壊的変更（2.1.347、12/14）</h3>
+<p><strong>[確認済]</strong><br><code>CLAUDE_CONFIG_DIR</code> を設定すると、<code>~/.claude</code> の指示が読み込まれなくなりました。読み込みを続けるには、そのディレクトリの <code>CLAUDE.md</code> に <code>@~/.claude/CLAUDE.md</code> を書き、<code>rules</code> をリンクします。</p>
+<ul><li>2.1.349 で、VS Code に1回だけ通知が出るようになりました。</li><li>2.1.352 で、値が <code>~</code> で始まると展開されないことを起動時に警告するようになりました。</li></ul>
+<h3>A-2. <code>MEMORY.md</code> が「厳守すべき指示」として扱われなくなった（2.1.348、12/15）</h3>
+<p><strong>[確認済]</strong><br>auto memory の <code>MEMORY.md</code> は、従うべき指示として Claude に渡されなくなりました。公式は「厳格なルールは <code>CLAUDE.md</code> に書く」よう案内しています。</p>
+<h3>A-3. skill/command の引数展開の変更</h3>
+<p><strong>[確認済・版数を訂正]</strong></p>
+<ul><li><code>ID$1</code> のように大文字の直後にある <code>$N</code> をそのまま残す変更は <strong>2.1.347</strong> です。</li><li><code>$20</code> のような価格表記が上書きされる問題の修正と、「<code>$N</code> は1桁、10番目以降は <code>$ARGUMENTS[10]</code>」という変更は <strong>2.1.348</strong> です。両AIとも 2.1.347 としていましたが、これは誤りです。</li></ul>
+<h3>A-4. サブエージェントの同時実行上限を 20→64 に変更（2.1.349）</h3>
+<p><strong>[確認済]</strong></p>
+<ul><li>新しい既定値は64で、メモリ4GB以下の環境では32です。</li><li><code>CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS</code> で変更できます。</li><li>これは codex 単独の主張ですが、一次情報と一致しました。</li><li>既存の知見にある「セッション内のサブエージェント総数200の上限が撤廃された」件とは<strong>別の上限</strong>で、矛盾はありません。</li></ul>
+<h3>A-5. <code>context: fork</code> の skill が「completed」だけを返す不具合の修正</h3>
+<p><strong>[確認済・版数を訂正]</strong></p>
+<ul><li>正しくは <strong>2.1.351</strong> です。両AIとも 2.1.349 としていました。</li><li>対象は <code>-p</code>、SDK、VS Code、デスクトップアプリ、クラウドセッションです。</li><li><code>permissions.additionalDirectories</code>（<code>.claude/settings.local.json</code>）から skills/agents が読み込まれない不具合の修正も 2.1.351 です。</li></ul>
+<h3>A-6. 長時間セッションまわりの修正（v2.1.352、12/17）</h3>
+<p><strong>[確認済]</strong></p>
+<ul><li>compaction のたびにツール呼び出しの一覧が保存され、transcript が数GBに膨らんで再開が遅くなる問題を修正しました。</li><li>次の問題も修正されています。</li><li>サーバー管理の <code>autoCompactWindow</code> が無視される</li><li>classic renderer で <code>/compact</code> を実行すると画面上のメッセージが消える</li><li>計画を「clear context」で承認すると、作業ディレクトリや tools/agents/skills の情報が渡らない</li></ul>
+<p>これは codex 単独の主張です。Claude 側の出力は 2.1.351 までしか扱っていませんでした。</p>
+<h3>A-7. <code>/doctor</code> と <code>claude doctor</code> に macOS 向けの警告を追加（2.1.352）</h3>
+<p><strong>[確認済]</strong><br>macOS のファイル監視サービスがメモリを使いすぎている場合と、起動ファイルを除いてもシェルの起動が遅い場合に警告が出ます。</p>
+<h3>A-8. v2.1.352 で、無人運用に関係する修正（両AIとも触れていなかった項目）</h3>
+<p><strong>[確認済]</strong></p>
+<ul><li><code>claude -p</code> の結果に、回答の最後の部分しか入らない、または thinking で終わると空になる不具合を修正（#117290、#117229）。</li><li>headless、SDK、クラウドのセッションが、再開時にそれまでの会話を失う不具合を修正。</li><li><code>X=1; ls</code> のようにシェル変数を設定するコマンドが、<code>-p</code> では拒否される回帰を修正（2.1.333 からの回帰）。</li><li>MCP ツールの1つのパラメータに対して deny/ask ルールを書けるようになりました（例：<code>mcp__github__create_pull_request(repo:acme*)</code>）。</li></ul>
+<h3>A-9. Hooks の変更</h3>
+<p><strong>[確認済]</strong></p>
+<table><thead><tr><th>版</th><th>内容</th></tr></thead><tbody><tr><td>2.1.345</td><td>tool・permission・Stop フックの入力に <code>model</code> と <code>context_window.context_window_size</code> を追加</td></tr><tr><td>2.1.345</td><td>auto mode は、skill・command・agent 内のフックによる承認を無視する。settings と plugin のフックは引き続き承認できる</td></tr><tr><td>2.1.346</td><td>auto mode が、<code>PreToolUse</code> と <code>PermissionRequest</code> フックが実行するスクリプトへの編集も検査する</td></tr><tr><td>2.1.347</td><td><code>SessionStart</code> が <code>CLAUDE_ENV_FILE</code> に追記する内容が、再開や圧縮のたびに重複する不具合を修正</td></tr><tr><td>2.1.347</td><td><code>watchPaths</code> で巨大なフォルダを指定すると入力がフリーズする不具合を修正</td></tr><tr><td>2.1.348</td><td><code>UserPromptSubmit</code> の入力に <code>attachments</code> を追加</td></tr><tr><td>2.1.349</td><td><code>PreToolUse</code> が複数のツール呼び出しを保留した際に、1件が失われる不具合を修正（対象は <code>-p</code> と SDK）</td></tr><tr><td>2.1.349</td><td><code>sleep</code> を含みバックグラウンドへ移るコマンドでは、<code>PostToolUse</code> がほとんど出力を受け取れなくなった。<code>CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1</code> で回避できるが、すべてのバックグラウンドタスクが無効になる</td></tr><tr><td>2.1.352</td><td>管理設定の <code>PreToolUse</code> が <code>updatedInput</code> を返したとき、ツール呼び出しが誤って拒否される不具合を修正</td></tr></tbody></table>
+<h3>A-10. <code>claude -p</code> では skill 内の <code>!</code> シェル行が自動実行されない場合がある（2.1.348）</h3>
+<p><strong>[確認済]</strong><br>パイプ引数を使い、単語1つを超える <code>!</code> 行は自動実行されず、実行するかは Claude の判断に委ねられます。これは Claude 単独の主張ですが、一次情報と一致しました。</p>
+<h3>A-11. サブエージェント関連の修正（2.1.349）</h3>
+<p><strong>[確認済]</strong></p>
+<ul><li>サブエージェントの大きな初期プロンプトが自動圧縮で失われる不具合を修正。</li><li>同時に取得した複数のWebページの事実が混ざる不具合を修正。</li><li>同じ版で、<code>/login</code> で別アカウントに切り替えると 400K の自動圧縮ウィンドウが 1M に戻る不具合も修正されています。</li></ul>
+<h3>A-12. auto mode がサブエージェント内でブロックしたコマンドを、終了後にユーザーへ確認する</h3>
+<p><strong>[確認済・版数を訂正]</strong><br>正しくは <strong>2.1.351</strong> で、Claude 側の出力は 2.1.349 としていました。Anthropic に直接接続している場合だけが対象です。</p>
+<h3>A-13. 2.1.345〜2.1.347 の個別項目（Claude 単独の主張）</h3>
+<p><strong>[確認済]</strong></p>
+<table><thead><tr><th>版</th><th>内容</th></tr></thead><tbody><tr><td>2.1.345</td><td>plan mode の変更（Explore/Plan エージェントを使うかは Claude が判断する）</td></tr><tr><td>2.1.346</td><td>大きな <code>CLAUDE.md</code> を変更すると「Prompt is too long」になる不具合を修正</td></tr><tr><td>2.1.346</td><td><code>/cd</code> 後に <code>AGENTS.md</code> が読み込まれない不具合を修正</td></tr><tr><td>2.1.346</td><td>バックグラウンドMCPツールの結果が5万文字を超える場合は、ファイルに保存する</td></tr><tr><td>2.1.347</td><td>他のセッションが <code>MEMORY.md</code> に追記した行を上書きする不具合を修正</td></tr><tr><td>2.1.347</td><td><code>/compact</code> 後に「何も聞かずに前のタスクを続けろ」と指示されてしまう不具合を修正</td></tr><tr><td>2.1.347</td><td>MCP tasks を fork やサブエージェントでも使えるようにした</td></tr><tr><td>2.1.348</td><td><code>/cd</code> 後にサブエージェントへ新しいフォルダの <code>CLAUDE.md</code> が渡らない不具合を修正</td></tr></tbody></table>
+<h3>A-14. <code>/eval-builder</code>（2.1.347、有料プランでベータ）</h3>
+<p><strong>[確認済]</strong><br>過去のPRを使って <code>/code-review</code> を試し、<code>REVIEW.md</code> の変更が効果的かを確かめられます。</p>
+<h3>A-15. <code>/code-review</code> が軽微な指摘を隠すようになった（2.1.348）</h3>
+<p><strong>[確認済]</strong><br>Opus 5.5 / Fable で effort が max 未満のとき、軽微な指摘を隠します。<code>--include-nits</code> か <code>--include-pre-existing</code> を付けると表示されます。</p>
+<ul><li>2.1.352 で <code>/code-review --stack</code> も追加されています。</li></ul>
+<h3>A-16. <code>CLAUDE_CODE_WEB_SEARCH_MODEL</code> と、組み込みプラグイン「Claude Platform」（2.1.349）</h3>
+<p><strong>[確認済]</strong><br>Claude Platform プラグインの対象は、Pro・Max・Ultra の対話ターミナルセッションです。</p>
+<h3>A-17. MCP イベント購読</h3>
+<p><strong>[確認済／一部が要検証]</strong></p>
+<ul><li>12/15 に changelog への掲載があり、Claude Code changelog の 2.1.349 には「opt-in beta（Pro・Max・Ultra）」と書かれています。ここまでは確認済みです。</li><li>codex の「v2.1.345 以降で利用できる」「<code>CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1</code> で有効化」は <strong>[要検証]</strong> です。changelog 上の追加版は 2.1.349 で、2.1.345 という記述と食い違います。環境変数名は一次情報では確認できませんでした。存在しないと確かめたわけではありません。</li></ul>
+<h3>A-18. 日本語などを含むコマンド名で <code>/</code> メニューが閉じる不具合の修正と、同期 skill の「Unknown skill」修正（2.1.352）</h3>
+<p><strong>[確認済]</strong></p>
+<h3>A-19. <code>/skill-doctor</code> の利用条件</h3>
+<p><strong>[確認済]</strong><br>codex は「未確認」としていましたが、既存の知見で決着済みです。</p>
+<hr>
+<h2>B. Claude Design</h2>
+<h3>B-1. Claude Design が Claude 本体に統合され、単体サイトは 12/14 に閉鎖</h3>
+<p><strong>[確認済]</strong><br>claude.ai/design は 12/14 に閉鎖され、同じ会話の中でアイデアからデザインまで進められるようになりました。既存の知見と一致します。</p>
+<h3>B-2. 旧プロジェクトの移行手順（codex）</h3>
+<p><strong>[要検証]</strong><br>「Move to Claude」、チャットとコメントは移行されない、<code>Convert to Artboards</code> が利用量にカウントされる、という内容です。codex が support の記事 17440474 を出典に挙げていますが、こちらでは取得しておらず一次確認できていません。誤りだと確かめたわけでもありません。</p>
+<h3>B-3. <code>/design-sync</code> の公開先を Design System アーティファクトだけに変更し、<code>/design-login</code>・<code>/design consent</code>・<code>/design revoke</code> を削除（2.1.351）</h3>
+<p><strong>[確認済・版数を訂正]</strong></p>
+<h3>B-4. Claude Desktop on 3P で Design と Slides が一般提供（12/15）</h3>
+<p><strong>[確認済]</strong></p>
+<hr>
+<h2>C. Cowork</h2>
+<h3>C-1. Cowork の Dispatch 廃止（12/11）</h3>
+<p><strong>[確認済]</strong><br>デスクトップアプリから、期間限定でデータを保存できます。</p>
+<ul><li>「少なくとも30日」「Settings &gt; Desktop app から保存」といった細部は <strong>[要検証]</strong> です。changelog の一覧には「limited time」としか書かれておらず、個別の記事は取得していません。</li></ul>
+<h3>C-2. Team プランでチャットと Cowork の統合が 12/1 から既定になり、分離された体験は 2027-02-01 に廃止予定（Claude、出典は二次情報）</h3>
+<p><strong>[要検証]</strong><br>一次確認できていません。</p>
+<h3>C-3. Cowork 周辺の 12/16 の更新</h3>
+<p><strong>[確認済]</strong></p>
+<ul><li>MCP tunnels が一般提供（Enterprise）</li><li>3P 版で、管理対象MCPサーバーとのファイル送受信が可能に</li><li>Word の変更履歴の一覧化</li><li>PowerPoint のスライド並列生成</li></ul>
+<p>PowerPoint について、Claude 側の「Claude for PowerPoint が一般提供」という表現は不正確で、一般提供になったのは並列生成の機能です。</p>
+<h3>C-4. Salesforce 連携が一般提供（12/15、Team/Enterprise）と Smart Reports MCP（12/17、ベータ）</h3>
+<p><strong>[確認済]</strong></p>
+<h3>C-5. チャット・Claude Code セッション・Cowork タスクへのコストコード用タグ付け（12/11、Enterprise、ベータ）</h3>
+<p><strong>[確認済]</strong></p>
+<hr>
+<h2>D. Claude アプリ・API</h2>
+<table><thead><tr><th>項目</th><th>確度</th><th>要約</th></tr></thead><tbody><tr><td>Model router（Auto）ベータ（12/14）</td><td>[確認済]</td><td>Enterprise で、新しいチャットごとにモデルと effort を自動で選ぶ</td></tr><tr><td>チャットをプロジェクトへ移動、ホーム画面ウィジェット、Claude Docs をアカウントなしで閲覧（12/14）</td><td>[確認済]</td><td></td></tr><tr><td>Plugins API が一般提供（12/14）</td><td>[確認済]</td><td></td></tr><tr><td>VS Code のターミナルを読めるように（12/13）</td><td>[確認済]</td><td></td></tr><tr><td>音声会話（Claude Code、12/15）、SSH セッションが一般提供（12/15）</td><td>[確認済]</td><td></td></tr><tr><td>プロフィールを Max に拡大（12/15）</td><td>[確認済]</td><td></td></tr><tr><td>複数のGoogleアカウント接続、Claude アカウントでのプラグイン認証（12/16）</td><td>[確認済]</td><td></td></tr><tr><td>Quick write（12/17）</td><td>[確認済]</td><td></td></tr><tr><td>OpenTelemetry が一般提供、Rust SDK がパブリックベータ（12/16）</td><td>[確認済]</td><td></td></tr><tr><td>Enterprise Frontier Safeguards のゼロデータ保持（12/17）</td><td>[確認済]</td><td></td></tr><tr><td>Claude Duet が research preview を終了（12/10）</td><td>[確認済]</td><td>「150か国以上」は [要検証]</td></tr><tr><td>ステータスページの稼働率を成功リクエストで計測（12/11）</td><td>[確認済]</td><td></td></tr><tr><td>Terraform Provider の仕様変更、Managed Agents の通信制限、MCP のトレーシング拡張、タグ別のコスト集計、API の「Sign in with Claude」（codex）</td><td>[要検証]</td><td>platform のリリースノートを取得しておらず、一次確認できていない</td></tr><tr><td>12/11 に推奨の既定モデルが Sonnet から Opus へ変わった</td><td>[要検証]</td><td>二次情報のみで、Claude 自身も「未確認」としている</td></tr></tbody></table>
+<h2>E. Anthropic Newsroom</h2>
+<table><thead><tr><th>項目</th><th>確度</th></tr></thead><tbody><tr><td>Claude Conjectures（12/17、最大1億ドルの助成）</td><td>[確認済]</td></tr><tr><td>Arm との Model Hardware Standard（12/16）</td><td>[確認済]</td></tr><tr><td>独立評価者を企業内に置くための7原則（12/15）</td><td>[確認済]</td></tr><tr><td>ロシア向けの欺瞞的な人員勧誘への悪用と対処の報告（12/15）</td><td>[確認済]</td></tr><tr><td>8月の Risk Report の改訂（12/10）</td><td>[確認済]。ただし二次情報の「Alignment は低」という要約は [要検証]</td></tr></tbody></table>
+<h2>F. コミュニティ・ベンチマーク</h2>
+<p>すべて <strong>[要検証]</strong> です。どれも1つのAIだけが挙げた二次情報で、再現していません。</p>
+<ul><li>Qiita（CLAUDE.md の <code>@</code> 参照：61.6K→22.7K トークン）</li><li>Zenn（Skill の説明文を47%削減、サブエージェントは名前を指定すると呼ばれる）</li><li>note（説明文が消えた skill 44本）</li><li>Reddit（約470回の実行での遵守率）</li><li>Classmethod（<code>ctrl+x y</code> / <code>ctrl+x o</code>、16回中4回）</li><li>Terminal-Bench の数値、T3 Code のターンシェア</li></ul>
+<p>ベンチマークは、Claude 自身が「情報源ごとに食い違う」と書いています。</p>
+<h2>棄却</h2>
+<p>なし。両AIのあいだで内容が矛盾した項目はありませんでした。誤りは版数の帰属だけで、上の各項目で訂正しています。</p>
+<hr>
+<h2>今日の注目</h2>
+<ol><li><strong>v2.1.352 の headless 向け修正（A-8）</strong></li></ol>
+<ul><li><code>claude -p</code> の結果に回答の最後しか入らない、または空になる不具合が修正されました。</li><li><code>-p</code> での再開時に会話が失われる不具合と、<code>X=1; ls</code> のようなコマンドが <code>-p</code> で拒否される回帰も修正されています。</li></ul>
+<ol><li><strong><code>MEMORY.md</code> の扱いの変更（A-2）と <code>CLAUDE_CONFIG_DIR</code> の破壊的変更（A-1）</strong></li></ol>
+<ul><li>自動化が <code>MEMORY.md</code> の記述を「ルール」として頼っている箇所があれば、<code>CLAUDE.md</code> へ移す必要があります。</li><li><code>CLAUDE_CONFIG_DIR</code> を使っている cron やプロファイルがあると、グローバルの <code>CLAUDE.md</code>（このMacのリソース解放ルールを含む）が黙って読み込まれなくなります。棚卸しが必要です。</li></ul>
+<ol><li><strong>サブエージェントの同時実行上限を 20→64 に変更（A-4）</strong></li></ol>
+<ul><li>このMacではメモリ不足による停止が問題になっており、並列数が増えることはそのリスクになります。</li><li><code>CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS</code> を明示的に設定するかどうか、実測したうえで決める価値があります。</li><li>あわせて <code>claude doctor</code> の新しい macOS 向け警告（A-7）も確認するとよいです。</li></ul>
+<p>後片付け：WebFetch だけで確認し、ローカルではタブ・アプリ・プロセスを起動していないため、片付ける対象はありません。</p>
+<p>Sources:</p>
+<ul><li><a href="https://code.claude.com/docs/en/changelog" rel="noopener">Claude Code changelog</a></li><li><a href="https://github.com/anthropics/claude-code/releases" rel="noopener">GitHub Releases (v2.1.352)</a></li><li><a href="https://claude.com/changelog" rel="noopener">Claude changelog</a></li><li><a href="https://claude.com/changelog?page=2" rel="noopener">Claude changelog page 2</a></li><li><a href="https://www.anthropic.com/news" rel="noopener">Anthropic Newsroom</a></li></ul><!--CONTENT:END-->
+</article>
+<div class="footer">claude-config archive · 公開ログ</div>
+</div></body></html>

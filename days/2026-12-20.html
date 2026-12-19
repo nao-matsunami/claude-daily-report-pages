@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>デイリーブリーフ 2026-12-20 | Claude デイリーアーカイブ</title>
+<style>
+:root{--bg:#12100e;--panel:#1b1815;--panel2:#232019;--ink:#efe9df;--muted:#a99e8c;
+--line:#332e26;--accent:#d9915b;--accent2:#c96442;--ok:#6fae8a;--warn:#d8b062;--no:#c07a72;}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;
+background:var(--bg);color:var(--ink);line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.lab{display:inline-block;font-size:11px;padding:1px 7px;border-radius:99px;margin-right:5px;
+vertical-align:middle;font-variant-numeric:tabular-nums}
+.lab-ok{background:#22352b;color:var(--ok)} .lab-warn{background:#352d1a;color:var(--warn)}
+.lab-no{background:#351f1c;color:var(--no)}
+article h1{font-size:26px;margin:.2em 0 .6em;line-height:1.3}
+article h2{font-size:19px;margin:1.6em 0 .5em;padding-bottom:.25em;border-bottom:1px solid var(--line)}
+article h3{font-size:15px;margin:1.3em 0 .4em;color:var(--accent)}
+article p{margin:.6em 0}
+article ul{padding-left:1.3em}
+article code{background:var(--panel2);padding:1px 5px;border-radius:4px;font-size:.9em}
+article{overflow-wrap:anywhere}
+article pre{background:#0d0b09;border:1px solid var(--line);padding:14px;border-radius:8px;overflow:auto}
+article pre code{background:none;padding:0}
+article table{border-collapse:collapse;margin:1em 0;font-size:13px;display:block;overflow-x:auto}
+article th,article td{border:1px solid var(--line);padding:6px 10px;text-align:left}
+article th{background:var(--panel2)}
+article blockquote{border-left:3px solid var(--accent);margin:.8em 0;padding:.2em 1em;color:var(--muted)}
+.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;
+background:var(--panel2);color:var(--muted);border:1px solid var(--line)}
+.badge.pub{color:var(--ok);border-color:#2f4a3c}
+.badge.prv{color:var(--warn);border-color:#4a3f27}
+
+.page{max-width:860px;margin:0 auto;padding:24px 18px 60px}
+.dhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:10px}
+.dhead .d{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.dhead .back{margin-left:auto;font-size:12px}
+.footer{color:var(--muted);font-size:12px;margin-top:48px;border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:560px){.page{padding:16px 13px 48px}}
+</style></head><body>
+<div class="page">
+<div class="dhead">
+  <div class="d">2026-12-20</div>
+  <div><span class="lab lab-ok">確認済 39</span><span class="lab lab-warn">要検証 11</span><span class="lab lab-no">棄却 1</span></div>
+  <div class="back"><a href="../index.html#2026-12">← 一覧へ戻る</a></div>
+</div>
+<article>
+<!--CONTENT:BEGIN--><h1>デイリーブリーフ 2026-12-20</h1>
+<blockquote>2AI(codex/claude)突き合わせ + Claude審判。確度ラベルを必ず確認すること。</blockquote>
+<blockquote>一時停止中の系統: agy(意図的に無効。障害ではない)</blockquote>
+<blockquote><strong>パイプラインの無音検知</strong><br><br>判定は state/heartbeat/ の記録(一次情報)による。コミット時刻ではない。<br>他ホスト分は pull で届く記録なので、同期が止まると見かけ上の無音になる。同期: 同期OK(最終pull 12/20 07:00)</blockquote>
+<h1>Claude/Anthropic 動向 審判まとめ（2026-12-20、対象 12/13〜12/20）</h1>
+<p><strong>判定の前提</strong></p>
+<ul><li>系統は ChatGPT(codex) と Claude の2つだけです。両者の一致だけでは確度の根拠として弱いため、主要項目は公式ページで照合しました。</li><li>「両系統」は両方が報告、「codexのみ」「Claudeのみ」は片方だけの報告です。片方だけでも、公式で確認できたものは [確認済] としています。</li><li>公式ページは自動要約ツール経由で読みました。設定を変える前に原文を確認してください。</li><li>既存知見はタイトルしか渡されていないため、本文との食い違いは判定していません。</li></ul>
+<hr>
+<h2>1. Claude Code（重点）</h2>
+<p>確認時点の最新版は v2.1.353（12/18）です。v2.1.350 と 351 の記載は "Bug fixes and reliability improvements" だけです。</p>
+<h3>破壊的変更・期限のある変更</h3>
+<p><strong><code>CLAUDE_CONFIG_DIR</code> 設定時に <code>~/.claude</code> の指示を読まなくなった</strong> — [確認済] 両系統<br>12/14 の破壊的変更です。維持するには、設定先の <code>CLAUDE.md</code> に <code>@~/.claude/CLAUDE.md</code> を書き、<code>rules</code> をリンクします。<br>出典: <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.347" rel="noopener">v2.1.347</a></p>
+<p>**<code>Bash(rm *)</code> などの許可ルールが <code>xargs</code> 経由に効かなくなった** — [確認済] Claudeのみ<br>12/14 の破壊的変更です。対話時は確認が出て、<code>claude -p</code> では拒否されます。codex はこの項目を落としています。<br>出典: <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.347" rel="noopener">v2.1.347</a></p>
+<p><strong>Auto mode のサーバー側安全チェックが 2027-02-16 から必須</strong> — [確認済] 両系統</p>
+<ul><li><strong>必要な版:</strong> Claude Code 2.1.345、Desktop 19.9903.1、Agent SDK は TypeScript 0.3.345 / Python 0.2.192、GitHub Actions は <code>@v1</code> か v1.0.298 以降です。</li><li><strong>両系統が触れていない点:</strong> 同日以降、<code>CLAUDE_CODE_AUTO_MODE_SERVER=0</code> などの無効化設定は 2.1.345 以降で効きません。更新しないと、スクリプトや CI が明確なエラーなしに失敗することもあります。</li><li><strong>既存知見:</strong> 無効化設定の扱いが変わるため、参照先に期限の追記が要る可能性があります。</li></ul>
+<p>出典: <a href="https://claude.com/changelog/auto-mode-changes-february-16" rel="noopener">告知</a></p>
+<p><strong>Opus 4.1 が Bedrock で 2027-01-08 に提供終了</strong> — [確認済] codexのみ<br>v2.1.353 で終了警告が追加されました。Vertex では 2026-09-14 に終了済みです。<br>出典: <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.353" rel="noopener">v2.1.353</a></p>
+<h3>サブエージェント・メモリ・圧縮</h3>
+<p><strong>サブエージェント同時実行の既定上限が 20→64</strong> — [確認済] 両系統<br>メモリ 4GB 以下では 32 です。<code>CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS</code> で変更できます。codex の「4」は codex 自身の提案値で、公式の推奨ではありません。<br>出典: <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.349" rel="noopener">v2.1.349</a></p>
+<p><strong>上限を超えた起動は待機せず失敗し、再試行もされない</strong> — [要検証] Claudeのみ<br>v2.1.352 での個人検証で、記事の記載は確認しました。既定値 64 は筆者も実機で確認できていません。<br>出典: <a href="https://qiita.com/kai_kou/items/47087663049d19d950c3" rel="noopener">Qiita</a></p>
+<p><strong><code>MEMORY.md</code> が「厳密に従う指示」として提示されなくなった</strong> — [確認済] 両系統<br>厳格なルールは <code>CLAUDE.md</code> に置くよう、公式が案内しています。<br>出典: <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.348" rel="noopener">v2.1.348</a></p>
+<p><strong>長いセッションの記録が GB 単位で膨らむ問題を修正</strong> — [確認済] 両系統<br>圧縮のたびに全ツール呼び出しの一覧が重複保存され、再開が遅くなっていました。<br>出典: <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.352" rel="noopener">v2.1.352</a></p>
+<p><strong>効果の薄いアイドル圧縮が繰り返される問題を修正</strong> — [確認済] 両系統<br>ツールや指示ファイルが多いセッションが対象です。<br>出典: <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.353" rel="noopener">v2.1.353</a></p>
+<p><strong>自動圧縮の既定は約400K</strong> — [確認済] Claudeのみ<br>v2.1.334 での変更で、今週の新規ではありません。<code>/autocompact 1M</code> で戻せるという手順は、個人記事で確認しただけです。<br>出典: <a href="https://zenn.dev/miyan/articles/claude-code-autocompact-400k" rel="noopener">Zenn</a></p>
+<p><strong>サブエージェントの信頼性修正</strong> — [確認済] codexのみ</p>
+<ul><li>巨大な初期プロンプトの消失、同時取得した Web ページ間の情報混同、<code>/cd</code> 後の <code>CLAUDE.md</code> 未読込などが直りました。</li><li>「空フォルダで開始する問題」は 2.1.348 で入った不具合の修正です。</li><li>「停止後のプログラム残留」は Bedrock / Vertex / Foundry、またはテレメトリ無効時に限られます。</li></ul>
+<p>出典: <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.348" rel="noopener">v2.1.348</a> / <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.349" rel="noopener">v2.1.349</a> / <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.352" rel="noopener">v2.1.352</a> / <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.353" rel="noopener">v2.1.353</a></p>
+<h3>Hooks</h3>
+<p><strong><code>SubagentStop</code> が <code>SubagentHandback</code> 経由の報告も止められるようになった</strong> — [確認済] 両系統<br><code>last_assistant_message</code> にはその報告が入ります。ブロック回数には <code>CLAUDE_CODE_STOP_HOOK_BLOCK_CAP</code> の上限があります。<br>出典: <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.353" rel="noopener">v2.1.353</a></p>
+<p><strong><code>mcp_tool</code> フックが接続切れ時に操作を止める場合がある</strong> — [確認済] Claudeのみ<br>続行させるには <code>"onFailure": "continue"</code> を指定します。<br>出典: <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.353" rel="noopener">v2.1.353</a></p>
+<p><strong>バックグラウンドに移ったコマンドの出力が <code>PostToolUse</code> に渡らない</strong> — [確認済] Claudeのみ、条件の補足あり</p>
+<ul><li>v2.1.349 の変更は、<code>sleep</code> を含むコマンドが対象です。</li><li>v2.1.352 の変更は、1分超のコマンドがサブエージェントのメッセージで移された場合です。Bedrock / Vertex / Foundry またはテレメトリ無効時に限られ、<code>claude -p</code> は対象外です。</li></ul>
+<p>出典: <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.349" rel="noopener">v2.1.349</a> / <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.352" rel="noopener">v2.1.352</a></p>
+<p><strong><code>UserPromptSubmit</code> の入力に <code>attachments</code> を追加</strong> — [確認済] codexのみ<br>添付の画像と文書がわかり、画像にはファイルパスも付きます。<br>出典: <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.348" rel="noopener">v2.1.348</a></p>
+<p><strong>その他の Hooks 修正</strong> — [確認済] codexのみ<br><code>SessionStart</code> の <code>CLAUDE_ENV_FILE</code> 重複追記、<code>PreToolUse</code> の複数保留時の消失（<code>-p</code> と SDK）、<code>FileChanged</code> の不発、フック変更後の auto mode 誤拒否が直りました。<br>出典: <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.347" rel="noopener">v2.1.347</a> / <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.349" rel="noopener">v2.1.349</a> / <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.353" rel="noopener">v2.1.353</a></p>
+<h3>Skills・MCP</h3>
+<p><strong>MCP サーバー配布の Skills が正式版に</strong> — [確認済] 両系統</p>
+<ul><li>Pro / Max / Ultra は既定で有効です。Team / Enterprise は 2027-01-21 から、対象組織で既定有効になります。</li><li><strong>両系統が触れていない点:</strong> <code>claude -p</code>、GitHub Actions、Agent SDK は対象外です。</li><li>MCP 配信の skill では <code>!</code> コマンドを使えません。</li></ul>
+<p>出典: <a href="https://claude.com/changelog/skills-from-mcp-servers-are-generally-available" rel="noopener">告知</a> / <a href="https://code.claude.com/docs/en/mcp" rel="noopener">MCP docs</a></p>
+<p><strong>skill 内の <code>$N</code> 展開ルールの変更</strong> — [確認済] Claudeのみ<br><code>$N</code> は1桁だけになり、<code>ID$1</code> のように大文字1〜2字の直後に書いたものは展開されません。<code>$ARGUMENTS[1]</code> を使います。<br>出典: <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.347" rel="noopener">v2.1.347</a></p>
+<p><strong><code>/eval-builder</code>（ベータ）</strong> — [確認済] codexのみ<br>過去の PR で <code>/code-review</code> を試し、<code>REVIEW.md</code> 変更の効果を確かめられます。有料プラン向けです。<br>出典: <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.347" rel="noopener">v2.1.347</a></p>
+<p><strong>Skills・スラッシュコマンドの不具合修正</strong> — [確認済] codexのみ<br><code>context: fork</code> の最終回答欠落、<code>additionalDirectories</code> からの未読込、日本語入力で <code>/</code> メニューが閉じる問題、<code>Unknown skill</code> などが直りました。<br>出典: <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.349" rel="noopener">v2.1.349</a> / <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.352" rel="noopener">v2.1.352</a></p>
+<p><strong>MCP イベント購読（ベータ）</strong> — [確認済] codexのみ<br>Pro / Max / Ultra の対話端末で、環境変数を設定して有効にします。<code>bypassPermissions</code> と <code>dontAsk</code> では購読できません。<br>出典: <a href="https://code.claude.com/docs/en/mcp" rel="noopener">MCP docs</a></p>
+<h3>その他の機能</h3>
+<p><strong><code>claude -p --output-format json</code> に <code>earlier_results</code> を追加</strong> — [確認済] codexのみ<br>バックグラウンド処理で次のターンが始まったとき、それ以前の回答を取得できます。<br>出典: <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.353" rel="noopener">v2.1.353</a></p>
+<p><strong><code>CLAUDE_CODE_WEB_SEARCH_MODEL</code>、<code>OTEL_LOG_TOOL_NAMES</code>、Claude Platform プラグイン</strong> — [確認済] codexのみ<br>順に、Web 検索用モデルの指定、ツール入力を除いた MCP / skill / plugin 名の記録、API 文書の検索です。<br>出典: <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.349" rel="noopener">v2.1.349</a> / <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.352" rel="noopener">v2.1.352</a></p>
+<p><strong>音声会話（ベータ）と Desktop の SSH セッション正式版</strong> — [確認済] 両系統<br>どちらも 12/15 です。音声会話は Pro / Max / Ultra / Team が対象です。<br>出典: <a href="https://claude.com/changelog/voice-conversations-in-claude-code" rel="noopener">音声</a> / <a href="https://claude.com/changelog?page=2" rel="noopener">changelog</a></p>
+<p><strong>VS Code 拡張がターミナル出力と開いているタブを読める</strong> — [確認済] Claudeのみ<br>Auto / Plan / Bypass では確認なしに読むことがあります。無効化もできます。<br>出典: <a href="https://claude.com/changelog/vs-code-reads-terminal-and-tabs" rel="noopener">告知</a></p>
+<p><strong>Self-hosted Agent Proxy（ベータ）</strong> — [確認済] codexのみ<br>自前 Runner のセッションに認証情報を持たせず、内部 API を使えます。<br>出典: <a href="https://claude.com/changelog" rel="noopener">changelog</a></p>
+<hr>
+<h2>2. Claude Design（重点）</h2>
+<p><strong>単独サイト <code>claude.ai/design</code> が 12/14 に終了</strong> — [確認済] 両系統</p>
+<ul><li>Artifacts ページ（個人プランは Your library）から、移動かダウンロードができます。チャットとコメントは移せません。</li><li>残したデータは後日削除されます。公式ヘルプに具体的な期日の記載はありません。</li><li>codex の「デザインシステムは移行可能」には例外があり、空のものと組み込みテーマ由来のものは移りません。</li></ul>
+<p>出典: <a href="https://support.claude.com/en/articles/17440474-move-from-standalone-claude-design-to-claude" rel="noopener">ヘルプ</a> / <a href="https://claude.com/changelog/claude-design-built-into-claude" rel="noopener">告知</a></p>
+<p><strong>Claude Code の Design 系コマンドを整理</strong> — [確認済] Claudeのみ<br><code>/design-login</code>、<code>/design consent</code>、<code>/design revoke</code> が削除されました。<code>/design-sync</code> の公開先は Design System アーティファクトだけです。<br>出典: <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.349" rel="noopener">v2.1.349</a></p>
+<p><strong>Claude Desktop on 3P で Design と Slides が正式版</strong> — [確認済] codexのみ<br>12/15 の発表です。<br>出典: <a href="https://claude.com/changelog?page=2" rel="noopener">changelog</a></p>
+<hr>
+<h2>3. Cowork（重点）</h2>
+<p><strong>期間中の Cowork 更新は公式 changelog に存在する</strong> — [確認済] 両系統とも見落とし<br>Claude は「Cowork と明記された公式発表は見つからなかった」と報告し、codex も個別の更新を挙げていません。審判側の確認で、次の版が見つかりました。</p>
+<ul><li><strong>v19.28495.1（12/15）</strong></li><li>認証局として正しく設定されていない証明書を拒否します（破壊的変更）。</li><li>ローカル MCP サーバーに、省略された任意引数の既定値を補わなくなりました。「既定は dry run」と一覧に書くだけのサーバーは、実際に実行してしまいます。</li><li><strong>v19.39161.1（12/17）</strong></li><li>終了や更新で中断したタスクと予約実行は、24時間以内なら再起動時に自動で続行します。止めるには Stop を押します。</li><li><strong>v19.39161.4（12/18）</strong></li><li>Windows のネットワークドライブのフォルダは、タスクごとに許可を求めます。</li></ul>
+<p>出典: <a href="https://claude.com/docs/docs/cowork/changelog" rel="noopener">Cowork changelog</a></p>
+<p><strong>Cowork の Dispatch が終了</strong> — [確認済] Claudeのみ<br>12/11 の告知で、対象期間の直前です。Dispatch で作った予約タスクも動きません。代替はクラウド版 Cowork か Projects です。<br>出典: <a href="https://claude.com/changelog/dispatch-is-now-retired" rel="noopener">告知</a></p>
+<hr>
+<h2>4. Claude 本体・API・Anthropic</h2>
+<p><strong>次の Opus から LLM 事前学習の研究をブロック</strong> — [確認済] 両系統<br>Anthropic のアプリでは以前のモデルに自動で切り替わり、API では任意設定です。公開モデルの LLM 研究能力の伸びを抑える学習調整も公表しました。<br>出典: <a href="https://www.anthropic.com/news/expanding-safeguards-ai-research" rel="noopener">発表</a></p>
+<p><strong>Sheets と Whiteboards が正式版</strong> — [確認済] 両系統<br>12/17 の発表です。codex のみが挙げた Motion（Team / Enterprise）と、Data の認証済みクエリ・ライブ共有も、同日の正式版と確認しました。<br>出典: <a href="https://claude.com/changelog" rel="noopener">changelog</a></p>
+<p><strong>コネクタ経由のファイル送受信が正式版</strong> — [確認済] 両系統<br>Team / Enterprise は既定で無効です。<br>出典: <a href="https://claude.com/changelog/files-now-work-with-connectors" rel="noopener">告知</a></p>
+<p><strong>Rust SDK 公開ベータと TLS 証明書の P-384 移行</strong> — [確認済] 両系統<br>TLS 1.2 で P-384 非対応の環境と、証明書を固定している環境は確認が必要です。<br>出典: <a href="https://platform.claude.com/docs/en/release-notes/overview" rel="noopener">リリースノート</a></p>
+<p><strong>その他の API 更新</strong> — [確認済] codexのみ<br>Plugins API と OpenTelemetry export の正式版、Terraform provider の破壊的変更、Sign in with Claude（ベータ）、MCP ツール画像の受け取り（ベータ）などです。<br>出典: <a href="https://platform.claude.com/docs/en/release-notes/overview" rel="noopener">リリースノート</a></p>
+<p><strong>Claude アプリの更新群</strong> — [確認済] codexのみ<br>複数 Google アカウント接続、Quick write、音声翻訳、Your library、Model router、ログイン保存などは、公式一覧の見出しと一致しました。Enterprise の Web 検索は、未設定の組織で 2027-01-15 に既定有効になります。<br>出典: <a href="https://claude.com/changelog" rel="noopener">1</a> / <a href="https://claude.com/changelog?page=2" rel="noopener">2</a> / <a href="https://claude.com/changelog?page=3" rel="noopener">3</a></p>
+<p><strong>Claude Conjectures と Model Hardware Standard</strong> — [確認済] codexのみ<br>前者は生物学の発見候補の公開カタログで、最大1億ドルの助成が付きます。後者は Arm、HHMI Janelia と進める物理デバイス操作の仕様で、研究プレビュー段階です。<br>出典: <a href="https://www.anthropic.com/conjectures" rel="noopener">Conjectures</a> / <a href="https://www.anthropic.com/news/model-hardware-standard-arm" rel="noopener">MHS</a></p>
+<hr>
+<h2>5. 運用知見</h2>
+<p><strong>Rethinking Claude Code best practices</strong> — [確認済] Claudeのみ</p>
+<ul><li>12/16 公開、著者は Lydia Hallie です。</li><li><code>CLAUDE.md</code> はコードから読み取れない情報に絞り、破られたくないルールは deny、フック、CI で強制します。</li><li>Stop フックで止められるのは <code>exit 2</code> だけです。</li><li><code>/doctor prompt-audit</code> はモデルを替えるたびに再実行します。</li></ul>
+<p>出典: <a href="https://claude.dev/blog/rethinking-claude-code-best-practices/" rel="noopener">claude.dev</a></p>
+<p>次の項目は、Reddit を除いて記事の記載との一致を確認しました。ただし、どれも個人や小規模の検証で、結果は再現していません。</p>
+<table><thead><tr><th>見出し</th><th>確度</th><th>要約</th><th>出典</th></tr></thead><tbody><tr><td>日本語で始まる <code>@</code> インポートが読まれない</td><td>[要検証] codexのみ</td><td>v2.1.336 / macOS の結果。<code>@./共通/…</code> なら読まれる。最新版は未確認</td><td><a href="https://qiita.com/murzim/items/7372f3b9db019c7fcd57" rel="noopener">Qiita</a></td></tr><tr><td>Code Mode で入力トークン47%減</td><td>[要検証] codexのみ</td><td>12セッションの小規模検証。時間短縮の大半は並列化した1回による</td><td><a href="https://aiparabellum.com/claude-code-code-mode-tested/" rel="noopener">AI Parabellum</a></td></tr><tr><td>1M は 400K より費用が37%高い</td><td>[要検証] codexのみ</td><td>Reddit を取得できず、<strong>数字も投稿内容も一次確認できなかった</strong>（誤りという意味ではない）</td><td><a href="https://www.reddit.com/r/ClaudeAI/comments/1ylmp9z/i_paid_37_more_for_claude_codes_1m_context_window/" rel="noopener">Reddit</a></td></tr><tr><td>フック併用で違反 5/6→0/12</td><td>[要検証] Claudeのみ</td><td>小型ローカルモデル（Gemma 4 E4B）の結果で、Claude では未検証</td><td><a href="https://zenn.dev/ts/articles/claude-md-rules-vs-hooks-ratchet" rel="noopener">Zenn</a></td></tr><tr><td>フックが効かない原因集</td><td>[要検証] Claudeのみ</td><td>親ディレクトリ起動、依存コマンド不足、<code>bash -c</code> などの別表記</td><td><a href="https://zenn.dev/urumo_tech/articles/c2c3100c5ae535" rel="noopener">Zenn</a></td></tr><tr><td>費用の47%が蓄積した文脈</td><td>[要検証] Claudeのみ</td><td>1人分、7,158セッションの API 換算推定</td><td><a href="https://zenn.dev/dmorita/articles/086470d452c73e" rel="noopener">Zenn</a></td></tr><tr><td>JSONL の単純合計は過大集計</td><td>[要検証] Claudeのみ</td><td><code>message.id</code> と <code>requestId</code> で重複を除く。例では約121万→約18万</td><td><a href="https://zenn.dev/yusuke_shiki/articles/claude-code-jsonl-token-overcount" rel="noopener">Zenn</a></td></tr><tr><td>修正履歴を skill に蓄積し <code>check.js</code> で検査</td><td>[要検証] codexのみ</td><td>実践例の紹介で、効果の数値はない</td><td><a href="https://zenn.dev/mugen_web/articles/claude-code-skill-fix-pairs-check-script" rel="noopener">Zenn</a></td></tr><tr><td>作業後の会話を skill 化</td><td>[要検証] Claudeのみ</td><td>筆者の評価。「一覧に出るのは先頭1,536文字」は公式文書で未照合</td><td><a href="https://developer.mamezou-tech.com/blogs/2026/12/15/why-and-how-to-build-agent-skills/" rel="noopener">豆蔵</a></td></tr><tr><td>SKILL.md リンター</td><td>[要検証] Claudeのみ</td><td>公式文書の根拠付きで、採点式は独自。Hacker News での紹介日は未確認</td><td><a href="https://github.com/skillland-io/skill-validator" rel="noopener">GitHub</a></td></tr></tbody></table>
+<hr>
+<h2>6. 棄却・訂正</h2>
+<ul><li><strong>[棄却]「Grep と Glob も高速化」を全環境の改善と読むこと（Claude）</strong>: 原文は Windows 限定です。この Mac には当てはまりません。</li><li><strong>[訂正] Auto mode 変更の出典に v2.1.353 を挙げた点（codex）</strong>: リリースノートに2月16日の記載は見つかりませんでした。内容自体は専用の告知ページで正しいと確認しています。</li></ul>
+<hr>
+<h2>今日の注目</h2>
+<ol><li><strong>無人実行の許可ルールと <code>CLAUDE_CONFIG_DIR</code> の棚卸し</strong></li></ol>
+<p><code>xargs</code> 経由の <code>rm</code> や <code>sed</code> は、<code>claude -p</code> では確認なしに拒否されます。定期実行が止まる可能性があるため、<code>xargs</code> と <code>CLAUDE_CONFIG_DIR</code> の使用箇所を検索する価値があります。</p>
+<ol><li><strong><code>CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS</code> の明示設定</strong></li></ol>
+<p>既定が64に上がり、メモリ不足で止まることのあるこの Mac では負荷増のリスクがあります。低すぎると超過分が失敗したままになるという報告もあるので、値を決めて <code>claude -p</code> で挙動を確かめるのがよいです。</p>
+<ol><li><strong>Auto mode の 2027-02-16 対応</strong></li></ol>
+<p><code>CLAUDE_CODE_AUTO_MODE_SERVER=0</code> の残存、2.1.345 未満の実行環境、ゲートウェイ経由の有無を確認します。明確なエラーなしに失敗しうるため、期限前の点検が有効です。</p>
+<p>後片付け: ブラウザのタブやアプリ、常駐プロセスは起動していません。</p><!--CONTENT:END-->
+</article>
+<div class="footer">claude-config archive · 公開ログ</div>
+</div></body></html>

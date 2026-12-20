@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>デイリーブリーフ 2026-12-21 | Claude デイリーアーカイブ</title>
+<style>
+:root{--bg:#12100e;--panel:#1b1815;--panel2:#232019;--ink:#efe9df;--muted:#a99e8c;
+--line:#332e26;--accent:#d9915b;--accent2:#c96442;--ok:#6fae8a;--warn:#d8b062;--no:#c07a72;}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;
+background:var(--bg);color:var(--ink);line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.lab{display:inline-block;font-size:11px;padding:1px 7px;border-radius:99px;margin-right:5px;
+vertical-align:middle;font-variant-numeric:tabular-nums}
+.lab-ok{background:#22352b;color:var(--ok)} .lab-warn{background:#352d1a;color:var(--warn)}
+.lab-no{background:#351f1c;color:var(--no)}
+article h1{font-size:26px;margin:.2em 0 .6em;line-height:1.3}
+article h2{font-size:19px;margin:1.6em 0 .5em;padding-bottom:.25em;border-bottom:1px solid var(--line)}
+article h3{font-size:15px;margin:1.3em 0 .4em;color:var(--accent)}
+article p{margin:.6em 0}
+article ul{padding-left:1.3em}
+article code{background:var(--panel2);padding:1px 5px;border-radius:4px;font-size:.9em}
+article{overflow-wrap:anywhere}
+article pre{background:#0d0b09;border:1px solid var(--line);padding:14px;border-radius:8px;overflow:auto}
+article pre code{background:none;padding:0}
+article table{border-collapse:collapse;margin:1em 0;font-size:13px;display:block;overflow-x:auto}
+article th,article td{border:1px solid var(--line);padding:6px 10px;text-align:left}
+article th{background:var(--panel2)}
+article blockquote{border-left:3px solid var(--accent);margin:.8em 0;padding:.2em 1em;color:var(--muted)}
+.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;
+background:var(--panel2);color:var(--muted);border:1px solid var(--line)}
+.badge.pub{color:var(--ok);border-color:#2f4a3c}
+.badge.prv{color:var(--warn);border-color:#4a3f27}
+
+.page{max-width:860px;margin:0 auto;padding:24px 18px 60px}
+.dhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:10px}
+.dhead .d{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.dhead .back{margin-left:auto;font-size:12px}
+.footer{color:var(--muted);font-size:12px;margin-top:48px;border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:560px){.page{padding:16px 13px 48px}}
+</style></head><body>
+<div class="page">
+<div class="dhead">
+  <div class="d">2026-12-21</div>
+  <div><span class="lab lab-ok">確認済 26</span><span class="lab lab-warn">要検証 6</span><span class="lab lab-no">棄却 1</span></div>
+  <div class="back"><a href="../index.html#2026-12">← 一覧へ戻る</a></div>
+</div>
+<article>
+<!--CONTENT:BEGIN--><h1>デイリーブリーフ 2026-12-21</h1>
+<blockquote>2AI(codex/claude)突き合わせ + Claude審判。確度ラベルを必ず確認すること。</blockquote>
+<blockquote>一時停止中の系統: agy(意図的に無効。障害ではない)</blockquote>
+<h1>Claude / Anthropic 直近の動き（2026-12-14〜12-21）審判まとめ</h1>
+<p><strong>前提:</strong> 収集元は codex と Claude の2系統だけです。主要な項目は、私が一次情報（code.claude.com changelog、claude.com/changelog の1〜2ページ目と個別記事、Cowork changelog、platform リリースノート、anthropic.com）を取得して照合しました。どちらかが「確認できない」と書いた項目は「一次確認できず」と表記し、「存在しない」とは書いていません。</p>
+<hr>
+<h2>A. Claude Code（最重要）</h2>
+<h3>A-1. 2.1.347 の破壊的変更：<code>CLAUDE_CONFIG_DIR</code> と、<code>xargs</code> 経由の Bash 許可ルール</h3>
+<p><strong>[確認済]</strong>（Claude 単独の主張だが一次情報と一致）</p>
+<ul><li><code>CLAUDE_CONFIG_DIR</code> を設定すると、<code>~/.claude</code> の指示ファイルが読み込まれなくなります。残すには、そのディレクトリの <code>CLAUDE.md</code> に <code>@~/.claude/CLAUDE.md</code> を書き足します。</li><li><code>Bash(rm <em>)</code> や <code>Bash(sed </em>)</code> のような許可ルールは、<code>xargs</code> 経由で実行されるコマンドに効かなくなりました。対話中は確認が出て、<code>claude -p</code> では拒否されます。</li><li>出典: https://code.claude.com/docs/en/changelog</li></ul>
+<h3>A-2. 2.1.349：git の読み取り操作に確認が必要に／サブエージェント同時実行数の既定が 64 に</h3>
+<p><strong>[確認済]</strong>（Claude 単独の主張だが一次情報と一致）</p>
+<ul><li>Claude が実行する <code>git status</code>、<code>diff</code>、<code>log</code> は、実行前に確認を求めるようになりました。例外は auto mode ですが、信頼しているのがリポジトリ内のフォルダだけの場合は確認が出ます。</li><li>同じ版で <code>/design-login</code>、<code>/design consent</code>、<code>/design revoke</code> が削除されました。</li><li>二次情報に「Agent SDK を更新しないと 20 のまま」という報告がありますが、[要検証] です。</li><li>出典: https://code.claude.com/docs/en/changelog</li></ul>
+<h3>A-3. 2.1.348：auto memory の <code>MEMORY.md</code> が「厳守すべき指示」として扱われなくなった</h3>
+<p><strong>[確認済]</strong>（Claude 単独の主張だが一次情報と一致）</p>
+<ul><li>公式の説明は「厳格なルールは <code>CLAUDE.md</code> に置く」です。</li><li>同じ版で、<code>UserPromptSubmit</code> の入力に <code>attachments</code> が追加されました。また、<code>/cd</code> で移動した後にサブエージェントが移動先の <code>CLAUDE.md</code> を読まず、<code>InstructionsLoaded</code> hook も発火しない不具合が修正されました。この2点は両系統が一致しています。</li><li>出典: 同上</li></ul>
+<h3>A-4. 2.1.353：権限・hooks・CPU・圧縮の修正</h3>
+<p><strong>[確認済]</strong>（両系統が一致し、一次情報とも一致）</p>
+<ul><li>権限ルールが多い環境で、ターン中の CPU 使用率が改善されました。</li><li>アイドル時の圧縮が、ほとんど何も解放しないまま繰り返される不具合が修正されました。</li><li><code>SubagentStop</code> が <code>SubagentHandback</code> 経由の報告をブロックできない不具合が修正されました。ブロックできる回数の上限は <code>CLAUDE_CODE_STOP_HOOK_BLOCK_CAP</code> で決まります。</li><li><code>FileChanged</code> hook が発火しなくなる不具合が修正されました。</li><li><code>claude -p --output-format json</code> の出力に <code>earlier_results</code> が追加されました。</li><li>以下の3点は Claude だけが挙げていますが、一次情報と一致します。</li><li>ユーザー設定の <code>disableAllHooks</code> と <code>disableSkillShellExecution</code> が、プロジェクトの <code>.claude/settings.json</code> より優先されるようになりました。</li><li><code>mcp_tool</code> hook は、MCP の接続が切れたときに対象の操作をブロックすることがあります。通すには <code>"onFailure": "continue"</code> を設定します。</li><li><code>permissions.deny</code> と <code>autoMode.soft_deny</code> / <code>hard_deny</code> のルールが Claude 自身に見えるようになりました。</li><li>出典: 同上</li></ul>
+<h3>A-5. 2.1.352：トランスクリプトの GB 級肥大化の修正ほか</h3>
+<p><strong>[確認済]</strong>（両系統が一致）</p>
+<ul><li>長時間セッションで、圧縮のたびにトランスクリプトが GB 単位で膨らむ不具合が修正されました。</li><li>日本語などを含む名前を入力すると <code>/</code> メニューが閉じる不具合が修正されました。</li><li>classic renderer で、圧縮後も画面のメッセージがスクロールバックに残るようになりました。</li><li>バックグラウンドのサブエージェントが、親の最初のターンが終わるまで再開しない不具合が修正されました。</li><li>Claude だけが挙げた変更も一次情報で確認できました: MCP ツールの特定パラメータ単位で deny / ask ルールを書ける機能（例 <code>mcp__github__create_pull_request(repo:acme*)</code>）、<code>/code-review --stack</code>、<code>/claude-api</code> の Rust 対応、Google Cloud 上での fast mode。</li><li>出典: 同上</li></ul>
+<h3>A-6. 2.1.347〜2.1.349 のその他の修正</h3>
+<p><strong>[確認済]</strong></p>
+<ul><li>2.1.349</li><li><code>context: fork</code> の skill が最後のテキストを返さない不具合の修正。</li><li>同時に取得したウェブページ同士の情報を、サブエージェントが混同する不具合の修正。</li><li>非常に大きな初期プロンプトが自動圧縮で失われる不具合の修正。</li><li>2.1.348</li><li>バックグラウンドのサブエージェント完了を待つ指示で、無期限に待ち続ける不具合の修正。</li><li>2.1.347</li><li><code>$N</code> は1桁に限定されました（10番目以降は <code>$ARGUMENTS[10]</code>）。</li><li><code>SessionStart</code> hook が <code>CLAUDE_ENV_FILE</code> に追記する際、同じ行が重複する不具合の修正。</li><li><code>/eval-builder</code> の追加。</li><li>2.1.350 と 2.1.351 の changelog は「Bug fixes and reliability improvements」だけです。</li></ul>
+<h3>A-7. 2027-02-16 から auto mode でサーバー側の安全チェックが必須に</h3>
+<p><strong>[確認済]</strong>（一次情報）。ただし既存の knowledge との食い違いに注意が必要です。</p>
+<ul><li>最低バージョン: Claude Code 2.1.345、Desktop 19.9903.1、Agent SDK は TypeScript 0.3.345 / Python 0.2.192、GitHub Actions は v1.0.298 または <code>@v1</code>。</li><li>ゲートウェイは、リクエストとレスポンスを改変せずに通す必要があります。この数値は codex の記載と完全に一致しました。</li><li>出典: https://claude.com/changelog/auto-mode-changes-february-16</li></ul>
+<h3>A-8. MCP サーバーが配布する Skills が GA に</h3>
+<p><strong>[確認済]</strong>（両系統が一致し、一次情報とも一致）</p>
+<ul><li>Pro / Max / Ultra では既定で有効です。Team / Enterprise では既定オフで、2027-01-21 から対象メンバーに既定オンになります。</li><li>出典: https://claude.com/changelog/skills-from-mcp-servers-are-generally-available</li></ul>
+<h3>A-9. MCP events（ベータ）、Self-hosted Agent Proxy（ベータ）、Desktop の SSH セッション GA、音声会話（ベータ）、<code>/buddy</code> 復活</h3>
+<p><strong>[確認済]</strong>（codex 単独の主張だが一次情報と一致）</p>
+<ul><li>MCP events は 12/15 公開。Pro / Max / Ultra 向けのオプトインで、2.1.345 以降に <code>CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1</code> を設定して使います。</li><li>Self-hosted Agent Proxy のベータは 12/18、<code>/buddy</code> は 1/3 までです。</li><li>出典: https://claude.com/changelog/mcp-event-subscriptions-in-claude-code 、https://claude.com/changelog?page=2</li></ul>
+<h3>A-10. 12/19 の CLI / VS Code 改善</h3>
+<p><strong>[確認済]</strong>。ただし一部は [要検証] です。</p>
+<ul><li>フルスクリーンでのキーボードによる選択、VS Code で古いメッセージを再表示する機能、LLM ゲートウェイ経由の社内サインインは、一次情報で確認できました。</li><li>codex が書いた「API キー利用者も <code>/desktop</code> でセッションを Desktop にコピーできる」は、一次確認できていません。</li></ul>
+<h3>A-11. コンテキスト消費が約3倍に増えたという報告（GitHub Issue #118276）</h3>
+<p><strong>[要検証]</strong>（issue の実在と数値は確認済みですが、主張の真偽は未検証です）</p>
+<ul><li>issue は実在します（12/17 作成、ラベルは regression と area:cost、状態は Backlog）。codex の表の数値は issue の本文と一致しました。</li><li>ただし、管理された比較実験ではありません。Anthropic からの回答もありません。2.1.353 で解消したかどうかは確認できていません。</li><li>出典: https://github.com/anthropics/claude-code/issues/118276 （codex が挙げた Reddit のリンクは未確認です）</li></ul>
+<hr>
+<h2>B. Cowork / Claude Desktop</h2>
+<h3>B-1. v19.28495.1（12/15、Claude Code 2.1.347 を同梱）の破壊的変更</h3>
+<p><strong>[確認済]</strong>（Claude 単独の主張だが一次情報と一致）</p>
+<ul><li>CA としてマークされていない信頼済み証明書は拒否されます。「Test connection」は通るのに、全メッセージが失敗する状態になります。</li><li>ローカル MCP サーバーに、省略された任意引数の既定値が渡されなくなりました。既定値を dry run にしているサーバーは、実際に操作を実行してしまいます。</li><li>サンドボックス内のコマンドは、保存済みの SSH / クラウドのログイン情報を読めなくなりました（<code>sandbox.filesystem.allowRead</code> で許可できます）。</li><li>出典: https://claude.com/docs/cowork/changelog</li></ul>
+<h3>B-2. v19.39161.x（12/17〜12/18）</h3>
+<p><strong>[確認済]</strong></p>
+<ul><li>中断したタスクは24時間以内なら再開されます。</li><li>3P 環境でもサブエージェント上限が 64 になりました。</li><li>DH のみ / DSA 鍵のみの SSH は、早ければ 2027-01-04 に使えなくなります。</li><li>セッションウィンドウごとの UI と、Cmd/Ctrl+Shift+T で閉じたウィンドウを開き直す機能が追加されました。</li><li>出典: 同上</li></ul>
+<h3>B-3. 「Cowork と chat が1つの Claude に統合」</h3>
+<p><strong>[確認済]</strong></p>
+<ul><li>codex が挙げたヘルプ記事そのものは、今日は取得していません。</li><li>開始日について codex は「未確認」と書いています。既存知見では、Unified Claude の既定オンは 11/10 と 12/17 の2段階になっています。</li></ul>
+<h3>B-4. コネクタ経由のファイル転送 GA、クラウドブラウザの保存済みログイン、セキュアフォーム、2段階認証コードの入力、Quick write、Live translation、Claude Data の GA</h3>
+<p><strong>[確認済]</strong>（両系統が一致し、一次情報とも一致）</p>
+<ul><li>出典: https://claude.com/changelog</li></ul>
+<h3>B-5. 複数 Google アカウント接続、PowerPoint の並列生成 GA、Word の redlines、Salesforce GA</h3>
+<p><strong>[確認済]</strong>（一次情報）</p>
+<ul><li>複数 Google アカウント接続は<strong>ベータ</strong>です。codex の書き方では GA に見えますが、そうではありません。</li></ul>
+<h3>B-6. Claude for Outlook が全有料プランで GA／アーティファクトをデスクトップアプリとして入れられる／Dispatch が 12/11 に廃止</h3>
+<p><strong>[要検証]</strong>（Claude 単独の主張で、二次情報のみ）</p>
+<ul><li>changelog の2ページ目に該当する記載はありませんでした。Outlook は security center の記事に名前が出るだけです。</li><li>一次確認はできていませんが、存在しないと確認したわけではありません。</li></ul>
+<hr>
+<h2>C. Claude Design</h2>
+<h3>C-1. 単体版を終了し Claude 本体に統合（12/14）</h3>
+<p><strong>[確認済]</strong></p>
+<ul><li>出典: https://claude.com/changelog?page=2</li></ul>
+<h3>C-2. 3P 環境の Desktop で Design と Slides が GA（12/15）</h3>
+<p><strong>[確認済]</strong></p>
+<ul><li><code>artifactsEnabled</code> に加えて、<code>artifactsDesignEnabled</code> と <code>artifactsSlidesEnabled</code> のどちらかまたは両方を設定するまで無効のままです。</li><li>出典: https://claude.com/docs/cowork/changelog</li></ul>
+<h3>C-3. Claude Motion GA（Team / Enterprise）、Sheets GA、Whiteboards GA（12/17）</h3>
+<p><strong>[確認済]</strong>（両系統が一致）</p>
+<hr>
+<h2>D. API / Platform</h2>
+<h3>D-1. MCP ツールが返す画像（ベータ）、TLS の P-384 移行、Git 同期プラグインのスキャン待ち、EFS（ベータ）、OpenTelemetry GA、Sign in with Claude（ベータ）、Rust SDK（パブリックベータ）、Managed Agents の圧縮トレース、MCP リクエストのトレース、Terraform の破壊的変更</h3>
+<p><strong>[確認済]</strong>（codex の表と一次情報が一致）</p>
+<ul><li>MCP 画像のベータヘッダーは <code>mcp-client-2026-11-21</code>、Rust SDK は <code>cargo add anthropic</code> で入ります。</li><li>一次情報には次の記載もありました:</li><li>12/14 Plugins API の GA。<code>content_scan.reason</code> の値がハイフン区切りからアンダースコア区切りになる破壊的変更があります。</li><li>12/15 <code>limited</code> 権限のサンドボックスからの API 呼び出しの制限が強化されました。</li><li>出典: https://platform.claude.com/docs/en/release-notes/overview</li></ul>
+<h3>D-2. Opus 4.1 の Bedrock 提供終了（2027-01-08）</h3>
+<p><strong>[確認済]</strong></p>
+<ul><li>Claude Code 2.1.353 で終了の警告が表示されるようになりました。Vertex では 2026-09-14 に提供終了済みです。</li></ul>
+<h3>D-3. 未設定の Enterprise 組織で Web 検索が既定オンに（2027-01-15）</h3>
+<p><strong>[確認済]</strong></p>
+<ul><li>出典: https://claude.com/changelog?page=2</li></ul>
+<hr>
+<h2>E. Anthropic の公式発表</h2>
+<h3>E-1. AI 研究へのセーフガード拡大（12/18、Sam McCandlish 氏）</h3>
+<p><strong>[確認済]</strong></p>
+<ul><li>次期 Opus から、LLM の事前学習研究への協力をブロックします。Fable 5.2 から、AI 研究開発能力の伸びを抑える訓練を入れています。</li><li>記事には「一般的なコーディング性能はノイズの範囲内」とあります。性能を全般的に下げたという解釈は記事と合いません（codex の「(未確認)」という扱いは妥当です）。</li><li>出典: https://www.anthropic.com/news/expanding-safeguards-ai-research</li></ul>
+<h3>E-2. Claude Conjectures（12/17）</h3>
+<p><strong>[確認済]</strong></p>
+<ul><li>対象は生物学の公開データです。助成金は総額で最大1億ドル、1件あたり現金12万ドルとクレジット10万ドルです。</li><li>出典: https://www.anthropic.com/conjectures</li></ul>
+<h3>E-3. Arm と HHMI Janelia との Model Hardware Standard（12/16）</h3>
+<p><strong>[確認済]</strong>（両系統が一致）</p>
+<h3>E-4. ロシアの欺瞞的なリクルート工作の阻止、独立評価者の常駐に関する政策原則（いずれも 12/15）</h3>
+<p><strong>[確認済]</strong>（Claude 単独の主張だが、anthropic.com/news に掲載あり）</p>
+<h3>E-5. Economic Index の12月データ公開（12/15）</h3>
+<p><strong>[確認済]</strong></p>
+<ul><li>データは2026年10月まで。Chat と Cowork、1P API、Claude Code が対象です。各月の終了から約45日後に毎月公開されます。</li><li>出典: https://www.anthropic.com/research/economic-index-data-release-december-2026</li></ul>
+<hr>
+<h2>F. コミュニティ・二次情報</h2>
+<h3>F-1. Zenn / note / Qiita の実践記事（Hooks の品質ゲート、Skills と検査スクリプト、ループ設計）</h3>
+<p><strong>[要検証]</strong>（codex 単独の主張で、URL は未確認）</p>
+<ul><li>内容は運用の提案で、事実の主張ではありません。参考にする程度で十分です。</li></ul>
+<h3>F-2. Vite の脆弱性 CVE-2026-140097 が悪用され、Claude Code の認証情報が狙われている件</h3>
+<p><strong>[要検証]</strong>（Claude 単独の主張。二次情報が多数あり、内容はおおむね一致）</p>
+<ul><li>CVSS は 9.1。ネットワークに公開された dev サーバーだけが対象で、<code>~/.claude/.credentials.json</code> や Keychain が狙われていると報じられています。</li><li>ただし、開示日や KEV への登録日は情報源によって違います（11/10 と 11/30、12/11 と 12/13）。対象期間より前の出来事です。Vite の公式アドバイザリ（GHSA-p4f5-76q4-ffq7）は確認していません。</li><li>出典: <a href="https://www.esecurityplanet.com/vulnerabilities/news-vite-claude-code-codex-credential-theft/" rel="noopener">eSecurityPlanet</a>、<a href="https://csoonline.com/article/4260355/hackers-exploit-vite-flaw-to-steal-claude-code-codex-and-antigravity-credentials.html" rel="noopener">CSO Online</a>、<a href="https://blog.barrack.ai/vite-cve-2026-140097-dev-server-ai-credential-theft/" rel="noopener">barrack.ai</a></li></ul>
+<p><strong>[棄却] に当たる項目はありません。</strong> codex の「Google 複数アカウント」は表記の補正（ベータ）にとどまり、矛盾ではありません。</p>
+<hr>
+<h2>今日の注目</h2>
+<ol><li><strong>2.1.347 と 2.1.349 の破壊的変更が、cron の <code>claude -p</code> に影響しないか点検する。</strong></li></ol>
+<ul><li>今日の更新の中で、黙って処理が止まる可能性が最も高い項目です。</li><li><code>xargs</code> 経由の Bash は <code>-p</code> で拒否され、<code>git status</code>、<code>diff</code>、<code>log</code> は auto mode 以外で確認待ちになり、<code>CLAUDE_CONFIG_DIR</code> を使っていると <code>~/.claude</code> の指示が読まれなくなります。</li><li>ディスパッチャーとブリーフ収集のスクリプトで、この3点を grep で棚卸しする価値があります。</li></ul>
+<ol><li><strong>auto mode の 2/16 変更に合わせて、knowledge を更新する。</strong></li></ol>
+<ul><li>2.1.345 以降は <code>CLAUDE_CODE_AUTO_MODE_SERVER=0</code> が効きません。</li><li>期限までに、ゲートウェイがリクエストを改変せずに通すかどうかも確認が必要です。</li></ul>
+<ol><li><strong>Issue #118276 の主張を、手元のセッションログで検証する。</strong></li></ol>
+<ul><li>主張は「2.1.351 以降、1回の呼び出しあたりのコンテキスト増加が約3倍で、Bash 出力が大きくなったのが原因」です。</li><li>2.1.348 以前と 2.1.353 で、呼び出しあたりの token 増加量を比べれば、利用上限への影響がわかります。</li><li>あわせて、2.1.353 の <code>earlier_results</code> をディスパッチャーの JSON 解析に取り込めるかも確認する価値があります。</li></ul>
+<p>使ったのは WebFetch と WebSearch だけで、ローカルのタブやプロセスは起動していないため、後片付けの対象はありません。</p>
+<p>Sources:</p>
+<ul><li>https://code.claude.com/docs/en/changelog</li><li>https://claude.com/changelog</li><li>https://claude.com/changelog?page=2</li><li>https://claude.com/changelog/auto-mode-changes-february-16</li><li>https://claude.com/changelog/skills-from-mcp-servers-are-generally-available</li><li>https://claude.com/changelog/mcp-event-subscriptions-in-claude-code</li><li>https://claude.com/docs/cowork/changelog</li><li>https://platform.claude.com/docs/en/release-notes/overview</li><li>https://github.com/anthropics/claude-code/issues/118276</li><li>https://www.anthropic.com/news</li><li>https://www.anthropic.com/news/expanding-safeguards-ai-research</li><li>https://www.anthropic.com/conjectures</li><li>https://www.anthropic.com/research/economic-index-data-release-december-2026</li><li>https://www.esecurityplanet.com/vulnerabilities/news-vite-claude-code-codex-credential-theft/</li><li>https://csoonline.com/article/4260355/hackers-exploit-vite-flaw-to-steal-claude-code-codex-and-antigravity-credentials.html</li><li>https://blog.barrack.ai/vite-cve-2026-140097-dev-server-ai-credential-theft/</li></ul><!--CONTENT:END-->
+</article>
+<div class="footer">claude-config archive · 公開ログ</div>
+</div></body></html>

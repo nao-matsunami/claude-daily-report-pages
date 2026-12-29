@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>デイリーブリーフ 2026-12-30 | Claude デイリーアーカイブ</title>
+<style>
+:root{--bg:#12100e;--panel:#1b1815;--panel2:#232019;--ink:#efe9df;--muted:#a99e8c;
+--line:#332e26;--accent:#d9915b;--accent2:#c96442;--ok:#6fae8a;--warn:#d8b062;--no:#c07a72;}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;
+background:var(--bg);color:var(--ink);line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.lab{display:inline-block;font-size:11px;padding:1px 7px;border-radius:99px;margin-right:5px;
+vertical-align:middle;font-variant-numeric:tabular-nums}
+.lab-ok{background:#22352b;color:var(--ok)} .lab-warn{background:#352d1a;color:var(--warn)}
+.lab-no{background:#351f1c;color:var(--no)}
+article h1{font-size:26px;margin:.2em 0 .6em;line-height:1.3}
+article h2{font-size:19px;margin:1.6em 0 .5em;padding-bottom:.25em;border-bottom:1px solid var(--line)}
+article h3{font-size:15px;margin:1.3em 0 .4em;color:var(--accent)}
+article p{margin:.6em 0}
+article ul{padding-left:1.3em}
+article code{background:var(--panel2);padding:1px 5px;border-radius:4px;font-size:.9em}
+article{overflow-wrap:anywhere}
+article pre{background:#0d0b09;border:1px solid var(--line);padding:14px;border-radius:8px;overflow:auto}
+article pre code{background:none;padding:0}
+article table{border-collapse:collapse;margin:1em 0;font-size:13px;display:block;overflow-x:auto}
+article th,article td{border:1px solid var(--line);padding:6px 10px;text-align:left}
+article th{background:var(--panel2)}
+article blockquote{border-left:3px solid var(--accent);margin:.8em 0;padding:.2em 1em;color:var(--muted)}
+.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;
+background:var(--panel2);color:var(--muted);border:1px solid var(--line)}
+.badge.pub{color:var(--ok);border-color:#2f4a3c}
+.badge.prv{color:var(--warn);border-color:#4a3f27}
+
+.page{max-width:860px;margin:0 auto;padding:24px 18px 60px}
+.dhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:10px}
+.dhead .d{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.dhead .back{margin-left:auto;font-size:12px}
+.footer{color:var(--muted);font-size:12px;margin-top:48px;border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:560px){.page{padding:16px 13px 48px}}
+</style></head><body>
+<div class="page">
+<div class="dhead">
+  <div class="d">2026-12-30</div>
+  <div><span class="lab lab-ok">確認済 17</span><span class="lab lab-warn">要検証 14</span></div>
+  <div class="back"><a href="../index.html#2026-12">← 一覧へ戻る</a></div>
+</div>
+<article>
+<!--CONTENT:BEGIN--><h1>デイリーブリーフ 2026-12-30</h1>
+<blockquote>2AI(codex/claude)突き合わせ + Claude審判。確度ラベルを必ず確認すること。</blockquote>
+<blockquote>一時停止中の系統: agy(意図的に無効。障害ではない)</blockquote>
+<h1>Claude/Anthropic 直近の動き 審判まとめ(2026-12-30)</h1>
+<ul><li><strong>確度の前提</strong>: 収集は2系統(codex / Claude)だけです。両者の一致は弱い根拠とみなし、一次情報との照合を優先しました。</li><li><strong>個人記事の扱い</strong>: 記事本文と一致しても、内容が第三者に裏付けられていなければ [要検証] としました。</li><li><strong>knowledge の扱い</strong>: タイトルしか渡されていないため、参照先の本文とは照合していません。</li></ul>
+<h2>1. Claude Code</h2>
+<p><strong>v2.1.358(12/24): Windows Git Bash の <code>rm</code> 判定を改善</strong> [確認済]<br><code>cd out &amp;&amp; rm -rf *</code> のように対象が明示されない <code>rm</code> を、確認や拒否で止めず auto mode が判定します。Windows 限定で、現時点の最新版です。2系統が一致し、原文とも整合します。<br>出典: https://code.claude.com/docs/en/changelog</p>
+<p><strong>v2.1.357(12/23): バグ修正と信頼性改善のみ</strong> [確認済]<br>Claude のみの報告ですが、原文と一致します。<br>出典: 同上</p>
+<p><strong>v2.1.354(12/21): 5.6 系が多くのプランで既定に、effort は medium 開始</strong> [確認済]<br>Opus 5.5 / Sonnet 5.5 用に保存した effort と auto-compact window は引き継がれず、再設定が必要です。<code>MEMORY.md</code> の上限超過警告(200行または25KB)と <code>sandbox.filesystem.ask</code> の追加も原文にあります。<br>出典: 同上</p>
+<p><strong><code>/goal</code> の条件が 8,000 字まで拡大</strong> [確認済]<br>4,000 字からの拡大で、原文と一致します。<br>出典: 同上</p>
+<p><strong>advisor が 2027/1/5 に既定オフ</strong> [確認済]<br>Anthropic の API とアプリ経由の利用者が対象で、当面は環境変数で再有効化できます。<br>出典: https://claude.com/changelog/claude-code-advisor-turns-off-by-default</p>
+<p><strong>auto mode は 2027/2/16 からサーバー側の安全確認が必須</strong> [確認済]</p>
+<ul><li>最低版は Claude Code 2.1.345、Desktop 19.9903.1 です。</li><li><code>claude -p</code> を使うスクリプトや CI も対象で、古い版では明確なエラーなしに失敗することがあります。</li></ul>
+<p>出典: https://claude.com/changelog/auto-mode-changes-february-16</p>
+<p><strong>プロジェクト間のメッセージ送信(12/22、ベータ)</strong> [確認済]<br>Pro / Max / Ultra 向けで、初回送信時に許可を求められます。告知は Claude と Claude Code 向けで、Cowork への言及はありません。<br>出典: https://claude.com/changelog/projects-can-message-each-other</p>
+<h2>2. Cowork / Claude Desktop</h2>
+<p><strong>クラウドセッション障害、ファイル消失・破損の可能性(12/27)</strong> [確認済]</p>
+<ul><li>Cowork と Claude Code on the web の一部セッションが応答不能になり、復旧済みです。</li><li>公式は <strong>12/27 19:40〜20:30(日本時間)</strong> に使ったファイルの確認を求めています。</li><li>異常があれば新しいセッションで続け、元のセッションは削除もアーカイブもしないよう案内しています。</li><li>codex のみの報告で、Claude は見落としています。</li></ul>
+<p>出典: https://status.claude.com/incidents/vvbkfxvwkx5m</p>
+<p><strong>Desktop v20.10192.0(12/29)</strong> [確認済](一部は未確認)</p>
+<ul><li><strong>予約タスク</strong>: 実行と同時に保存した新しい時刻が消える問題と、スリープ復帰直後にタスクが飛ばされる問題を修正しました。</li><li><strong>下書き・設定の消失</strong>: 修正対象は「2台目のドライブに入れた一部の Windows PC」です。Claude の要約は範囲を広く書きすぎています。</li><li><strong><code>deniedModels</code></strong>: 追加を確認しました。ターミナルの Claude Code には効きません。</li><li><strong>未確認</strong>: 「編集・再試行時のメッセージ消失の修正」は、取得した抜粋では確認できませんでした。誤りという意味ではありません。</li></ul>
+<p>出典: https://claude.com/docs/cowork/changelog</p>
+<p><strong>Desktop v20.3155.1(12/24)</strong> [確認済]<br><code>WorktreeRemove</code> フックが、無視フォルダ内の未 push リポジトリを消す不具合を修正しました。SSH 接続先には Claude Code 2.1.358 が必要です。<br>出典: 同上</p>
+<p><strong>Desktop の不正検出テスト「Umber Finch」終了</strong> [確認済](細部は下の項目)</p>
+<ul><li>12/15〜12/27 に、Free / Pro / Max / Ultra の10%未満で実施されました。Team / Enterprise は対象外です。</li><li>12/29 に Anthropic が終了を発表しました。Claude の「12/29 終了」は発表日にあたります。</li><li>収集データは、保持義務があるものを除き削除するとしています。</li><li>収集対象は端末・ネットワーク・地域・セキュリティ設定の情報と報じられています。</li><li>Anthropic の一次声明は直接確認できておらず、報道に基づく判定です。</li></ul>
+<p>出典: <a href="https://www.cnbc.com/2026/12/29/anthropic-claude-desktop-fraud-test-privacy-backlash.html" rel="noopener">CNBC</a>、<a href="https://finance.yahoo.com/technology/article/anthropic-axes-claude-desktop-fraud-prevention-test-amid-privacy-criticism-175927406.html" rel="noopener">Yahoo Finance</a></p>
+<p><strong>Umber Finch の細部</strong> [要検証]</p>
+<ul><li><strong>キー入力数・マウス操作の収集</strong>: 報道はありますが、Yahoo は確認された事実としては扱っていません。Anthropic は「入力内容は読んでいない」と説明しており、回数の計測を否定したかは確認できません。</li><li><strong>12/28 の更新で部品を削除(codex)</strong>: 同日に v20.3155.2 は出ていますが、更新履歴の取得範囲に該当の記載はありませんでした。</li><li>Axios と Quartz は取得を拒否され、Tom's Hardware は見出ししか読めませんでした。</li></ul>
+<h2>3. Claude Design</h2>
+<p><strong>Desktop の独立した Design ウィンドウを削除(12/24)</strong> [確認済]<br>Design へのリンクは、メインウィンドウかブラウザで開きます。codex は「期間内の公式発表なし」としましたが、更新履歴に記載があります。<br>出典: https://claude.com/docs/cowork/changelog</p>
+<p><strong>単体版は 12/14 に終了し Claude 本体へ統合</strong> [確認済]<br>移行したプロジェクトはキャンバスなしの1ページの artifact になり、旧チャットとコメントは引き継がれていません。<br>出典: https://momenticmarketing.com/ai-updates/claude-design-in-2026-12 (二次情報)</p>
+<h2>4. モデル・API</h2>
+<p><strong>Opus 5.6 / Sonnet 5.6(12/21)</strong> [確認済]<br>100万トークンあたりの入力/出力は、Opus が $4/$20、Sonnet が $2/$10 で、前世代から据え置きです。Sonnet 5.6 は Claude Code の既定設定で約10%のコスト増とされています。<br>出典: https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6</p>
+<p><strong>利用枠が最大2倍(日本時間 2027/1/4 9時まで)</strong> [確認済]<br>対象は Pro / Max / Ultra / Team と、シート制の Enterprise です。<br>出典: 同上</p>
+<p><strong>両系統が触れていない 12/21 の API 変更</strong> [確認済]<br>公式 changelog の一覧で見つけました。個別ページは未読です。</p>
+<ul><li>5.6 系では、structured outputs がスキーマへの一致を保証しなくなりました。</li><li>Sonnet 5.6 は thinking が常時オンです。</li></ul>
+<p>出典: https://claude.com/changelog</p>
+<h2>5. 実践知</h2>
+<p><strong>Boris Cherny 氏の使い方(12/23)</strong> [確認済]</p>
+<ul><li>作業の95%を Projects、5%を Tag で行い、すべてクラウドで実行しているとのことです。本人の Threads で確認しました。</li><li>12項目の残りは、X の原文を確認できていません。内容は note の要約によります。</li></ul>
+<p>出典: <a href="https://www.threads.com/@boris_cherny" rel="noopener">Threads</a>、<a href="https://note.com/masa_wunder/n/nd92d1ee9f85a" rel="noopener">note</a></p>
+<p>以下はすべて片方の AI だけの報告です。特記したもの以外は、記事本文と一致することを確認しました。</p>
+<table><thead><tr><th>見出し</th><th>確度</th><th>要約と注意点</th><th>出典</th></tr></thead><tbody><tr><td>古い CLAUDE.md ルールの削減</td><td>[要検証]</td><td>15セッションで31分/$7.29 → 10分/$2.68、全件合格。架空の小規模リポジトリでの結果で、著者は関連製品の販売元</td><td><a href="https://valorbrain.si/blog/switched-to-opus-5-6-and-the-old-claude-md-slows-it-down/" rel="noopener">ValorBrain</a></td></tr><tr><td>CLAUDE.md を約半分に</td><td>[要検証]</td><td>7,922字 → 4,029字。速度やコストへの効果は、渡された出力では計測なしとされる</td><td><a href="https://zenn.dev/nanora/articles/20261224-claude-code-year-end-cleanup" rel="noopener">Zenn</a></td></tr><tr><td>5.6 の自動圧縮の変化</td><td>[要検証]</td><td>コード断片を含む割合が56% → 9%、圧縮直後の読込量が増加。<strong><code>/clear</code> と自作要約は著者の習慣で、「勧めている」という Claude の要約は不正確</strong></td><td><a href="https://www.dbreunig.com/2026/12/29/can-you-master-a-tool-you-can-t-understand.html" rel="noopener">dbreunig.com</a></td></tr><tr><td>effort の比較</td><td>[要検証]</td><td><code>max</code> は <code>low</code> の約6〜7倍のコスト、約8〜13倍の時間。小さな2課題を各3回のみ。公開日は12/26(Claude は12/25と記載)</td><td><a href="https://besydr.com/blog/claude-code-effort-levels" rel="noopener">besydr.com</a></td></tr><tr><td>5.6 のコードレビュー性能</td><td>[要検証]</td><td><code>low</code> で既知の問題の73.0%を検出(5.5 は <code>xhigh</code> で64.5%)。<code>high</code> の適合率は54.7% → 38.5%に低下</td><td><a href="https://www.coderabbit.ai/blog/claude-opus-sonnet-5-6-code-review" rel="noopener">CodeRabbit</a></td></tr><tr><td><code>effort:</code> 行の再検証とレビューの2段階化</td><td>[要検証]</td><td>推奨内容は記事どおり。公開日は確認できない</td><td><a href="https://vanja.io/opus-5-6-tuning/" rel="noopener">vanja.io</a></td></tr><tr><td>フック29本中26本が不調</td><td>[要検証]</td><td>原因は <strong>Windows 環境の <code>cp932</code> 誤読で、調査は2026年9月</strong>。通知用8本は stderr と終了コード0のため会話に届かず</td><td><a href="https://qiita.com/nyarlathotep/items/7a908a69f23eab8e1258" rel="noopener">Qiita</a></td></tr><tr><td>Hooks / Skills / 権限の使い分け</td><td>[要検証]</td><td><code>rm</code> を止めるフックは <code>find -delete</code> や Python からの削除を防げない</td><td><a href="https://qiita.com/NSamurai/items/6c71b4060f46bb8d5977" rel="noopener">Qiita</a></td></tr><tr><td>スキルの継続改善</td><td>[要検証]</td><td>失敗を記録・再現し、修正前後を比べて人が採否を決める</td><td><a href="https://qiita.com/gataca27/items/7cb830ba736ed18b36c5" rel="noopener">Qiita</a></td></tr><tr><td>長時間の自律実行</td><td>[要検証]</td><td>圧縮後のスキル再添付は1件5,000、合計25,000トークンまで。公式文書とは未照合</td><td><a href="https://qiita.com/r3dtuxedo/items/8e038311029b4b5d7d27" rel="noopener">Qiita</a></td></tr><tr><td>プラグインのコンテキスト消費</td><td>[要検証]</td><td><code>claude plugin details &lt;名前&gt;</code> で使用量を確認できる。コマンドは公式文書と未照合</td><td><a href="https://zenn.dev/aew2sbee/articles/claude-code-official-plugins" rel="noopener">Zenn</a></td></tr><tr><td>実装担当とレビュー担当の分離</td><td>[要検証]</td><td>codex のみの報告。Reddit の本文は確認していない</td><td><a href="https://www.reddit.com/r/ClaudeWorkflows/comments/1ywk9ud/workflow_native_claude_code_builderreviewer/" rel="noopener">Reddit</a></td></tr></tbody></table>
+<h2>6. 棄却</h2>
+<p>項目ごと棄却したものはありません。codex の「Design の公式発表なし」と、Claude の「<code>/clear</code> を勧めている」は、上記のとおり部分的に訂正しました。</p>
+<h2>今日の注目</h2>
+<ol><li><strong>auto mode の 2/16 要件を定期実行の <code>claude -p</code> で点検する</strong></li></ol>
+<ol><li><strong>5.6 移行後の effort を確認する</strong></li></ol>
+<p>保存済みの設定が引き継がれず、medium から始まるためです。定期実行と、スキルやサブエージェントの <code>effort:</code> 行が意図どおりかを見ます。</p>
+<ol><li><strong>CLAUDE.md の古い工程ルールを、同じ課題で削減前後を比べて試す</strong></li></ol>
+<p>「編集のたびに全テスト」のようなルールが時間とコストを増やすという報告があります。ただし販売元による小規模な検証なので、手元で測ってから採用してください。</p>
+<p><strong>別途、早めの確認を</strong>: 12/27 19:40〜20:30(日本時間)に Cowork か Claude Code on the web を使っていた場合は、ファイルの欠損を確認してください。</p><!--CONTENT:END-->
+</article>
+<div class="footer">claude-config archive · 公開ログ</div>
+</div></body></html>
